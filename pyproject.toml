@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bungeo-agent"
+version = "0.1.0"
+description = "A Google ADK and MongoDB agent memory workshop demo."
+readme = "README.md"
+requires-python = ">=3.11,<3.16"
+dependencies = [
+    "google-adk[mongodb]==2.15.0",
+    "python-dotenv>=1.0,<2",
+    "streamlit>=1.40,<2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8,<9",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+bungeo_agent = ["data/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+

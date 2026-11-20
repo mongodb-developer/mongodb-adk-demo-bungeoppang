@@ -1,0 +1,121 @@
+{
+  "stalls": [
+    {
+      "_id": "stall-yeonnam-demo",
+      "name": "연남 붕어빵 (데모)",
+      "neighborhood": "연남동",
+      "location": {
+        "type": "Point",
+        "coordinates": [126.9237, 37.5636]
+      },
+      "offerings": [
+        {"filling": "custard", "label": "슈크림"},
+        {"filling": "red_bean", "label": "팥"}
+      ],
+      "texture": ["crispy", "soft"],
+      "description": "얇은 반죽은 겉이 바삭하고 속은 부드럽다. 슈크림이 꼬리까지 들어간다.",
+      "search_text": "연남 붕어빵. 슈크림이 꼬리까지 꽉 차고 얇은 피가 바삭하다. 겉은 빠삭하고 속은 촉촉하고 부드럽다. custard cream crispy outside soft inside filling to the tail. 팥도 판매한다.",
+      "queue_note": "퇴근 시간에는 줄이 있지만 회전이 빠른 편이다."
+    },
+    {
+      "_id": "stall-mangwon-demo",
+      "name": "망원 붕어빵 (데모)",
+      "neighborhood": "망원동",
+      "location": {
+        "type": "Point",
+        "coordinates": [126.9054, 37.5563]
+      },
+      "offerings": [
+        {"filling": "red_bean", "label": "팥"}
+      ],
+      "texture": ["crispy"],
+      "description": "꼬리가 얇고 바삭한 팥 붕어빵.",
+      "search_text": "망원 붕어빵. 팥소는 은은하게 달고 꼬리 부분이 특히 바삭하다. 빠삭한 얇은 꼬리와 red bean filling. 한산한 시간에는 기다리지 않고 살 수 있다.",
+      "queue_note": "대기 시간이 짧다."
+    },
+    {
+      "_id": "stall-hapjeong-demo",
+      "name": "합정 붕어빵 (데모)",
+      "neighborhood": "합정동",
+      "location": {
+        "type": "Point",
+        "coordinates": [126.9145, 37.5497]
+      },
+      "offerings": [
+        {"filling": "custard", "label": "슈크림"},
+        {"filling": "pizza", "label": "피자"}
+      ],
+      "texture": ["soft"],
+      "description": "두툼하고 폭신한 반죽에 슈크림과 피자 속을 넣는다.",
+      "search_text": "합정 붕어빵. 두툼하고 폭신한 반죽이라 부드럽다. 슈크림과 피자 붕어빵을 판매한다. thick fluffy soft dough, custard cream and pizza filling.",
+      "queue_note": "주말 저녁에는 대기가 길 수 있다."
+    }
+  ],
+  "visits": [
+    {
+      "_id": "visit-custard-last-week",
+      "user_id": "demo-user",
+      "stall_id": "stall-yeonnam-demo",
+      "stall_name": "연남 붕어빵 (데모)",
+      "neighborhood": "연남동",
+      "days_ago": 3,
+      "filling": "custard",
+      "filling_label": "슈크림",
+      "texture": "crispy outside, soft inside",
+      "rating": 5,
+      "note": "겉은 바삭하고 속은 부드러웠다."
+    },
+    {
+      "_id": "visit-red-bean",
+      "user_id": "demo-user",
+      "stall_id": "stall-mangwon-demo",
+      "stall_name": "망원 붕어빵 (데모)",
+      "neighborhood": "망원동",
+      "days_ago": 10,
+      "filling": "red_bean",
+      "filling_label": "팥",
+      "texture": "crispy",
+      "rating": 4,
+      "note": "꼬리 부분이 특히 바삭했다."
+    },
+    {
+      "_id": "visit-pizza",
+      "user_id": "demo-user",
+      "stall_id": "stall-hapjeong-demo",
+      "stall_name": "합정 붕어빵 (데모)",
+      "neighborhood": "합정동",
+      "days_ago": 2,
+      "filling": "pizza",
+      "filling_label": "피자",
+      "texture": "soft",
+      "rating": 3,
+      "note": "재미있는 맛이지만 다음에는 팥이나 슈크림을 먹고 싶다."
+    }
+  ],
+  "profiles": [
+    {
+      "_id": "demo-user",
+      "preferences": {
+        "favorite_fillings": ["custard", "red_bean"],
+        "preferred_texture": ["crispy"],
+        "bite_order": "tail_first"
+      },
+      "summary": "슈크림과 팥을 좋아하고, 바삭한 꼬리부터 먹는 편."
+    }
+  ],
+  "playbooks": [
+    {
+      "_id": "recommend_stall:1.0",
+      "task": "recommend_stall",
+      "version": "1.0",
+      "steps": [
+        "사용자의 확인된 속재료와 식감 선호를 확인한다.",
+        "현재 위치가 없으면 위치를 묻고, 있으면 선호 속재료가 있는 가까운 가게를 찾는다.",
+        "최근 방문한 가게는 후순위로 둔다.",
+        "대기 정보가 있으면 함께 알리고, 실시간 정보가 아님을 밝힌다."
+      ],
+      "created_at": "2026-11-20T00:00:00Z"
+    }
+  ]
+}
+

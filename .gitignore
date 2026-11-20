@@ -1,0 +1,12 @@
+.venv/
+.env
+.pytest_cache/
+__pycache__/
+*.py[cod]
+dist/
+build/
+*.egg-info/
+# Local presentation assets
+*.pdf
+*.pptx
+

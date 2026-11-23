@@ -531,25 +531,18 @@ def test_new_location_clears_previous_coordinates_and_uses_new_region(monkeypatc
     lookup.assert_called_once_with("인천 연수구")
 
 
-def test_sighting_expiry_index_uses_ttl(monkeypatch) -> None:
+def test_indexes_only_require_stalls_and_visits(monkeypatch) -> None:
     from bungeo_agent import seed_data
 
     stalls = MagicMock()
     visits = MagicMock()
-    sightings = MagicMock()
-    playbooks = MagicMock()
     database = FakeDatabase(
         stalls=stalls,
         visits=visits,
-        sightings=sightings,
-        playbooks=playbooks,
     )
     monkeypatch.setattr(seed_data, "_ensure_search_index", lambda *_args: None)
 
     seed_data._ensure_indexes(database)
 
-    sightings.create_index.assert_any_call(
-        [("expires_at", 1)],
-        name="sighting_expiry",
-        expireAfterSeconds=0,
-    )
+    stalls.create_index.assert_called_once()
+    visits.create_index.assert_called_once()

@@ -1,4 +1,7 @@
+from collections import Counter
 from datetime import datetime, timedelta, timezone
+import math
+from unittest.mock import MagicMock
 
 import pytest
 
@@ -9,27 +12,104 @@ from bungeo_agent.seed_data import (
 )
 
 
-def test_seed_data_has_a_recent_custard_visit() -> None:
-    seed = load_seed_data()
-
-    visit = next(
+@pytest.mark.parametrize("venue", ["seoul", "incheon"])
+def test_seed_data_has_one_recent_custard_answer_and_clear_visit_winner(venue) -> None:
+    seed = load_seed_data(venue)
+    stalls = {stall["_id"]: stall for stall in seed["stalls"]}
+    recent = [
         visit
         for visit in seed["visits"]
         if visit["filling"] == "custard" and visit["days_ago"] <= 7
-    )
-    assert visit["stall_name"] == "연남 붕어빵 (데모)"
-    assert visit["neighborhood"] == "연남동"
+    ]
+    assert len(recent) == 1
+    assert recent[0]["stall_id"] == f"stall-{venue}-crispy"
+    for visit in seed["visits"]:
+        stall = stalls[visit["stall_id"]]
+        assert visit["stall_name"] == stall["name"]
+        assert visit["neighborhood"] == stall["neighborhood"]
+        assert visit["filling"] in {item["filling"] for item in stall["offerings"]}
+    counts = Counter(visit["stall_id"] for visit in seed["visits"])
+    assert counts.most_common() == [
+        (f"stall-{venue}-crispy", 3),
+        (f"stall-{venue}-pizza", 2),
+        (f"stall-{venue}-venue", 1),
+    ]
 
 
-def test_seeded_stalls_have_geojson_points_and_offerings() -> None:
-    seed = load_seed_data()
+@pytest.mark.parametrize(
+    ("venue", "center"),
+    [
+        ("seoul", (127.0306229, 37.500961)),
+        ("incheon", (126.6465638, 37.3887576)),
+    ],
+)
+def test_seeded_stalls_cover_nearby_filters_and_radius_boundary(venue, center) -> None:
+    seed = load_seed_data(venue)
 
-    assert seed["stalls"]
+    distances = {}
     for stall in seed["stalls"]:
         point = stall["location"]
         assert point["type"] == "Point"
-        assert len(point["coordinates"]) == 2
+        longitude, latitude = point["coordinates"]
+        lat1, lat2 = map(math.radians, [center[1], latitude])
+        delta_lon = math.radians(longitude - center[0])
+        distance = 6_371_000 * 2 * math.asin(math.sqrt(
+            math.sin((lat2 - lat1) / 2) ** 2
+            + math.cos(lat1) * math.cos(lat2) * math.sin(delta_lon / 2) ** 2
+        ))
+        distances[stall["_id"]] = distance
         assert stall["offerings"]
+        if stall["_id"].endswith("-outside"):
+            assert distance > 1_500
+        else:
+            assert distance < 1_500
+    assert min(distances, key=distances.get) == f"stall-{venue}-venue"
+    near_custard = [
+        stall for stall in seed["stalls"]
+        if distances[stall["_id"]] < 1_500
+        and any(item["filling"] == "custard" for item in stall["offerings"])
+    ]
+    assert {stall["_id"] for stall in near_custard} == {
+        f"stall-{venue}-venue", f"stall-{venue}-crispy", f"stall-{venue}-queue",
+    }
+
+
+def test_seed_data_rejects_unknown_venue() -> None:
+    with pytest.raises(ValueError, match="venue must be"):
+        load_seed_data("../unknown")
+
+
+@pytest.mark.parametrize("reset", [False, True])
+def test_seed_reset_only_deletes_known_demo_collections_and_preserves_indexes(
+    monkeypatch, reset,
+) -> None:
+    from bungeo_agent import seed_data
+
+    client = MagicMock()
+    database = client.__enter__.return_value.__getitem__.return_value
+    monkeypatch.setattr(seed_data, "MongoClient", lambda *_args, **_kwargs: client)
+    monkeypatch.setattr(seed_data, "load_dotenv", lambda: None)
+    monkeypatch.setattr(seed_data, "_ensure_indexes", MagicMock())
+    monkeypatch.setenv("MONGODB_URI", "mongodb://localhost")
+    monkeypatch.setenv("MONGODB_DATABASE", "demo-test")
+
+    seed_data.seed_database("incheon", reset=reset)
+
+    deletions = [
+        call for call in database.mock_calls if call[0].endswith(".delete_many")
+    ]
+    assert len(deletions) == (len(seed_data.DEMO_COLLECTIONS) if reset else 0)
+    if reset:
+        for name in seed_data.DEMO_COLLECTIONS:
+            database[name].delete_many.assert_any_call({})
+        names = [call[0] for call in database.mock_calls]
+        assert max(i for i, name in enumerate(names) if name.endswith(".delete_many")) < min(
+            i for i, name in enumerate(names)
+            if name.endswith((".update_one", ".replace_one"))
+        )
+    database.drop_collection.assert_not_called()
+    client.drop_database.assert_not_called()
+    database["stalls"].drop_search_index.assert_not_called()
 
 
 def test_seed_data_uses_atlas_voyage_auto_embedding_without_client_vectors() -> None:

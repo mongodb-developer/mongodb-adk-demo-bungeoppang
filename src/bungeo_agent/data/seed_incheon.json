@@ -1,0 +1,85 @@
+{
+  "stalls": [
+    {
+      "_id": "stall-incheon-venue",
+      "name": "송도컨벤시아 앞 붕어빵",
+      "neighborhood": "인천 연수구 송도동",
+      "location": {"type": "Point", "coordinates": [126.6465638, 37.3887576]},
+      "location_description": "인천 연수구 센트럴로 123 송도컨벤시아",
+      "location_attribution": "Google Maps",
+      "location_note": "Fictional demo stall at a public landmark reference point, not a verified business position.",
+      "offerings": [{"filling": "custard", "label": "슈크림"}],
+      "texture": ["soft"],
+      "description": "행사장 앞에서 빠르게 사 먹는 슈크림 붕어빵. 두툼하고 폭신한 반죽.",
+      "queue_note": "대기 약 2분이라는 가상 설정. 실시간 영업 정보 아님.",
+      "search_text": "송도컨벤시아 앞 붕어빵. 인천 연수구 송도동 행사장 앞. 가까운 슈크림 붕어빵. 두꺼운 반죽이 폭신하고 부드럽다. 바삭한 얇은 껍질보다는 빵 같은 식감. custard thick fluffy soft dough quick takeaway. 가상 데모 가게."
+    },
+    {
+      "_id": "stall-incheon-crispy",
+      "name": "인천대입구역 앞 황금잉어빵",
+      "neighborhood": "인천 연수구 송도동",
+      "location": {"type": "Point", "coordinates": [126.639404, 37.386196]},
+      "location_description": "인천대입구역",
+      "location_attribution": "Google Maps",
+      "location_note": "Fictional demo stall at a station reference point. Google returned a partial match for this station; not an exit-level or verified business position.",
+      "offerings": [{"filling": "custard", "label": "슈크림"}, {"filling": "red_bean", "label": "팥"}],
+      "texture": ["crispy", "soft"],
+      "description": "얇은 껍질이 과자처럼 파삭하고, 슈크림이 꼬리 끝까지 가득한 황금잉어빵.",
+      "queue_note": "대기 약 5분이라는 가상 설정. 실시간 영업 정보 아님.",
+      "search_text": "인천대입구역 앞 황금잉어빵. 인천 연수구 송도동. 슈크림과 팥 판매. 얇은 피가 과자처럼 파삭하고 바삭하다. 끝부분과 꼬리까지 크림이 가득하다. 겉은 크리스피하고 안은 촉촉하다. thin crackly crisp shell custard filling all the way to the tail moist inside. 가상 데모 가게."
+    },
+    {
+      "_id": "stall-incheon-pizza",
+      "name": "송도 센트럴파크 남쪽 입구 피자붕어빵",
+      "neighborhood": "인천 연수구 송도동",
+      "location": {"type": "Point", "coordinates": [126.6396891, 37.3922621]},
+      "location_description": "인천 연수구 컨벤시아대로 160",
+      "location_attribution": "Google Maps",
+      "location_note": "Fictional demo stall at a nearby street-address reference point, not a surveyed park entrance or verified business position.",
+      "offerings": [{"filling": "pizza", "label": "피자"}],
+      "texture": ["soft"],
+      "description": "폭신한 반죽 속에 토마토소스와 치즈를 넣은 피자붕어빵.",
+      "queue_note": "대기 약 3분이라는 가상 설정. 실시간 영업 정보 아님.",
+      "search_text": "송도 센트럴파크 남쪽 입구 피자붕어빵. 인천 연수구 송도동 컨벤시아대로 160 부근. 피자 속재료, 고소한 치즈와 토마토소스. 두툼하고 폭신한 반죽. 줄이 짧아 빨리 포장하기 좋다. pizza tomato cheese fluffy dough short queue. 가상 데모 가게."
+    },
+    {
+      "_id": "stall-incheon-queue",
+      "name": "센트럴파크역 앞 붕어빵",
+      "neighborhood": "인천 연수구 송도동",
+      "location": {"type": "Point", "coordinates": [126.6348629, 37.3934923]},
+      "location_description": "인천 센트럴파크역",
+      "location_attribution": "Google Maps",
+      "location_note": "Fictional demo stall at a public landmark reference point, not a verified business position.",
+      "offerings": [{"filling": "custard", "label": "슈크림"}, {"filling": "pizza", "label": "피자"}],
+      "texture": ["crispy"],
+      "description": "겉이 바삭한 슈크림과 피자 붕어빵. 퇴근 시간에는 오래 기다리는 설정.",
+      "queue_note": "대기 약 20분이라는 가상 설정. 실시간 영업 정보 아님.",
+      "search_text": "센트럴파크역 앞 붕어빵. 인천 연수구 송도동. 슈크림과 피자 판매. 겉은 바삭하지만 퇴근 시간 줄이 길고 대기가 오래 걸린다. crispy custard pizza long queue twenty minute wait. 가상 데모 가게."
+    },
+    {
+      "_id": "stall-incheon-outside",
+      "name": "동막역 앞 팥붕어빵",
+      "neighborhood": "인천 연수구 동춘동",
+      "location": {"type": "Point", "coordinates": [126.673603, 37.39814]},
+      "location_description": "인천 동막역",
+      "location_attribution": "Google Maps",
+      "location_note": "Fictional demo stall at a public landmark reference point, not a verified business position.",
+      "offerings": [{"filling": "red_bean", "label": "팥"}],
+      "texture": ["crispy"],
+      "description": "팥소가 듬뿍 들어간 바삭한 붕어빵. 행사장 반경 1.5km 밖의 비교 대상.",
+      "queue_note": "대기 약 3분이라는 가상 설정. 실시간 영업 정보 아님.",
+      "search_text": "동막역 앞 팥붕어빵. 인천 연수구 동춘동. 달콤한 팥소가 가득한 바삭한 붕어빵. red bean crispy crust. 송도컨벤시아 행사장 반경 1.5km 밖 비교용 가상 데모 가게."
+    }
+  ],
+  "visits": [
+    {"_id": "visit-incheon-crispy-3", "user_id": "demo-user", "stall_id": "stall-incheon-crispy", "stall_name": "인천대입구역 앞 황금잉어빵", "neighborhood": "인천 연수구 송도동", "days_ago": 3, "filling": "custard", "rating": 5, "note": "슈크림이 꼬리 끝까지 가득하고 얇은 껍질이 파삭했다."},
+    {"_id": "visit-incheon-crispy-10", "user_id": "demo-user", "stall_id": "stall-incheon-crispy", "stall_name": "인천대입구역 앞 황금잉어빵", "neighborhood": "인천 연수구 송도동", "days_ago": 10, "filling": "red_bean", "rating": 4, "note": "팥소가 달지 않고 꼬리가 바삭했다."},
+    {"_id": "visit-incheon-crispy-20", "user_id": "demo-user", "stall_id": "stall-incheon-crispy", "stall_name": "인천대입구역 앞 황금잉어빵", "neighborhood": "인천 연수구 송도동", "days_ago": 20, "filling": "red_bean", "rating": 5, "note": "퇴근길에 다시 들른 곳. 얇은 반죽이 마음에 들었다."},
+    {"_id": "visit-incheon-pizza-5", "user_id": "demo-user", "stall_id": "stall-incheon-pizza", "stall_name": "송도 센트럴파크 남쪽 입구 피자붕어빵", "neighborhood": "인천 연수구 송도동", "days_ago": 5, "filling": "pizza", "rating": 4, "note": "치즈와 토마토소스가 들어 있었다. 기다리지 않고 샀다."},
+    {"_id": "visit-incheon-pizza-15", "user_id": "demo-user", "stall_id": "stall-incheon-pizza", "stall_name": "송도 센트럴파크 남쪽 입구 피자붕어빵", "neighborhood": "인천 연수구 송도동", "days_ago": 15, "filling": "pizza", "rating": 3, "note": "반죽이 폭신했다. 다음에는 더 바삭한 것도 먹어보고 싶다."},
+    {"_id": "visit-incheon-venue-12", "user_id": "demo-user", "stall_id": "stall-incheon-venue", "stall_name": "송도컨벤시아 앞 붕어빵", "neighborhood": "인천 연수구 송도동", "days_ago": 12, "filling": "custard", "rating": 3, "note": "가까워서 들른 곳. 부드럽고 두꺼운 반죽이었다."}
+  ],
+  "profiles": [
+    {"_id": "demo-user", "preferences": {"favorite_fillings": ["red_bean"], "preferred_texture": ["crispy"], "bite_order": "tail_first"}}
+  ]
+}

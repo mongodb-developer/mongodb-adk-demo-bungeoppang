@@ -1,3 +1,4 @@
+import argparse
 import copy
 import json
 import os
@@ -10,6 +11,13 @@ from pymongo import MongoClient
 from pymongo.collection import Collection
 from pymongo.operations import SearchIndexModel
 
+from bungeo_agent.stall_memory import stall_search_text_stage
+
+SEED_FILES = {"seoul": "seed.json", "incheon": "seed_incheon.json"}
+DEMO_COLLECTIONS = (
+    "stalls", "visits", "profiles", "sessions", "events", "app_states",
+    "user_states", "memories", "sightings", "playbooks",
+)
 
 VECTOR_SEARCH_INDEX_DEFINITION = {
     "fields": [
@@ -30,8 +38,10 @@ FULL_TEXT_SEARCH_INDEX_DEFINITION = {
 }
 
 
-def load_seed_data() -> dict[str, list[dict[str, Any]]]:
-    seed_path = files("bungeo_agent").joinpath("data/seed.json")
+def load_seed_data(venue: str = "seoul") -> dict[str, list[dict[str, Any]]]:
+    if venue not in SEED_FILES:
+        raise ValueError(f"venue must be one of {sorted(SEED_FILES)}.")
+    seed_path = files("bungeo_agent").joinpath(f"data/{SEED_FILES[venue]}")
     with seed_path.open("r", encoding="utf-8") as seed_file:
         return json.load(seed_file)
 
@@ -119,43 +129,65 @@ def _ensure_indexes(database: Any) -> None:
         [("user_id", 1), ("visited_at", -1), ("filling", 1)],
         name="user_visit_time_filling",
     )
-    database["sightings"].create_index(
-        [("location", "2dsphere")],
-        name="sighting_location_2dsphere",
-    )
-    database["sightings"].create_index(
-        [("expires_at", 1)],
-        name="sighting_expiry",
-        expireAfterSeconds=0,
-    )
-    database["playbooks"].create_index(
-        [("task", 1), ("version", 1)],
-        name="playbook_task_version",
-    )
 
 
-def seed_database() -> None:
+def seed_database(venue: str = "seoul", reset: bool = False) -> None:
     load_dotenv()
     uri = os.getenv("MONGODB_URI")
     if not uri:
         raise RuntimeError("Set MONGODB_URI. See .env.example.")
 
     database_name = os.getenv("MONGODB_DATABASE", "bungeo_demo")
-    seed = prepare_seed_data(load_seed_data())
+    seed = prepare_seed_data(load_seed_data(venue))
     with MongoClient(uri, timeoutMS=10_000) as client:
         database = client[database_name]
+        if reset:
+            print(f"Resetting demo collections in database '{database_name}'.")
+            for name in DEMO_COLLECTIONS:
+                deleted = database[name].delete_many({}).deleted_count
+                print(f"  {name}: deleted {deleted} documents.")
         for collection_name, documents in seed.items():
             collection = database[collection_name]
             for document in documents:
-                collection.replace_one(
-                    {"_id": document["_id"]},
-                    document,
-                    upsert=True,
-                )
+                if collection_name == "stalls":
+                    seed_fields = {
+                        key: {"$literal": value}
+                        for key, value in document.items()
+                        if key not in {"_id", "search_text"}
+                    }
+                    seed_fields["search_text_base"] = {
+                        "$literal": document["search_text"]
+                    }
+                    seed_fields["offerings"] = {
+                        "$setUnion": [
+                            {"$literal": document["offerings"]},
+                            {"$ifNull": ["$offerings", []]},
+                        ]
+                    }
+                    seed_fields["data_source"] = "seed"
+                    collection.update_one(
+                        {"_id": document["_id"]},
+                        [{"$set": seed_fields}, stall_search_text_stage()],
+                        upsert=True,
+                    )
+                else:
+                    collection.replace_one(
+                        {"_id": document["_id"]},
+                        document,
+                        upsert=True,
+                    )
         _ensure_indexes(database)
 
-    print(f"Seeded demo data and search indexes in database '{database_name}'.")
+    print(f"Seeded {venue} demo data and search indexes in database '{database_name}'.")
 
 
 if __name__ == "__main__":
-    seed_database()
+    parser = argparse.ArgumentParser(description="Seed fictional DevFest demo data.")
+    parser.add_argument("--venue", choices=sorted(SEED_FILES), default="seoul")
+    parser.add_argument(
+        "--reset",
+        action="store_true",
+        help="Delete demo sessions, events and domain data before seeding; preserve indexes.",
+    )
+    args = parser.parse_args()
+    seed_database(args.venue, reset=args.reset)

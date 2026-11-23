@@ -1,121 +1,85 @@
 {
   "stalls": [
     {
-      "_id": "stall-yeonnam-demo",
-      "name": "연남 붕어빵 (데모)",
-      "neighborhood": "연남동",
-      "location": {
-        "type": "Point",
-        "coordinates": [126.9237, 37.5636]
-      },
-      "offerings": [
-        {"filling": "custard", "label": "슈크림"},
-        {"filling": "red_bean", "label": "팥"}
-      ],
-      "texture": ["crispy", "soft"],
-      "description": "얇은 반죽은 겉이 바삭하고 속은 부드럽다. 슈크림이 꼬리까지 들어간다.",
-      "search_text": "연남 붕어빵. 슈크림이 꼬리까지 꽉 차고 얇은 피가 바삭하다. 겉은 빠삭하고 속은 촉촉하고 부드럽다. custard cream crispy outside soft inside filling to the tail. 팥도 판매한다.",
-      "queue_note": "퇴근 시간에는 줄이 있지만 회전이 빠른 편이다."
-    },
-    {
-      "_id": "stall-mangwon-demo",
-      "name": "망원 붕어빵 (데모)",
-      "neighborhood": "망원동",
-      "location": {
-        "type": "Point",
-        "coordinates": [126.9054, 37.5563]
-      },
-      "offerings": [
-        {"filling": "red_bean", "label": "팥"}
-      ],
-      "texture": ["crispy"],
-      "description": "꼬리가 얇고 바삭한 팥 붕어빵.",
-      "search_text": "망원 붕어빵. 팥소는 은은하게 달고 꼬리 부분이 특히 바삭하다. 빠삭한 얇은 꼬리와 red bean filling. 한산한 시간에는 기다리지 않고 살 수 있다.",
-      "queue_note": "대기 시간이 짧다."
-    },
-    {
-      "_id": "stall-hapjeong-demo",
-      "name": "합정 붕어빵 (데모)",
-      "neighborhood": "합정동",
-      "location": {
-        "type": "Point",
-        "coordinates": [126.9145, 37.5497]
-      },
-      "offerings": [
-        {"filling": "custard", "label": "슈크림"},
-        {"filling": "pizza", "label": "피자"}
-      ],
+      "_id": "stall-seoul-venue",
+      "name": "과학기술회관 앞 붕어빵",
+      "neighborhood": "서울 강남구 역삼동",
+      "location": {"type": "Point", "coordinates": [127.0306229, 37.500961]},
+      "location_description": "서울특별시 강남구 테헤란로7길 22",
+      "location_attribution": "Google Maps",
+      "location_note": "Fictional demo stall at a public landmark reference point, not a verified business position.",
+      "offerings": [{"filling": "custard", "label": "슈크림"}],
       "texture": ["soft"],
-      "description": "두툼하고 폭신한 반죽에 슈크림과 피자 속을 넣는다.",
-      "search_text": "합정 붕어빵. 두툼하고 폭신한 반죽이라 부드럽다. 슈크림과 피자 붕어빵을 판매한다. thick fluffy soft dough, custard cream and pizza filling.",
-      "queue_note": "주말 저녁에는 대기가 길 수 있다."
+      "description": "행사장 앞에서 빠르게 사 먹는 슈크림 붕어빵. 두툼하고 폭신한 반죽.",
+      "queue_note": "대기 약 2분이라는 가상 설정. 실시간 영업 정보 아님.",
+      "search_text": "과학기술회관 앞 붕어빵. 서울 강남구 역삼동 행사장 앞. 가까운 슈크림 붕어빵. 두꺼운 반죽이 폭신하고 부드럽다. 바삭한 얇은 껍질보다는 빵 같은 식감. custard thick fluffy soft dough quick takeaway. 가상 데모 가게."
+    },
+    {
+      "_id": "stall-seoul-crispy",
+      "name": "강남역 4번출구 황금잉어빵",
+      "neighborhood": "서울 강남구 역삼동",
+      "location": {"type": "Point", "coordinates": [127.029592, 37.494461]},
+      "location_description": "서울 강남역 4번출구",
+      "location_attribution": "Google Maps",
+      "location_note": "Fictional demo stall at a public landmark reference point, not a verified business position.",
+      "offerings": [{"filling": "custard", "label": "슈크림"}, {"filling": "red_bean", "label": "팥"}],
+      "texture": ["crispy", "soft"],
+      "description": "얇은 껍질이 과자처럼 파삭하고, 슈크림이 꼬리 끝까지 가득한 황금잉어빵.",
+      "queue_note": "대기 약 5분이라는 가상 설정. 실시간 영업 정보 아님.",
+      "search_text": "강남역 4번출구 황금잉어빵. 서울 강남구 역삼동. 슈크림과 팥 판매. 얇은 피가 과자처럼 파삭하고 바삭하다. 끝부분과 꼬리까지 크림이 가득하다. 겉은 크리스피하고 안은 촉촉하다. thin crackly crisp shell custard filling all the way to the tail moist inside. 가상 데모 가게."
+    },
+    {
+      "_id": "stall-seoul-pizza",
+      "name": "역삼역 3번출구 피자붕어빵",
+      "neighborhood": "서울 강남구 역삼동",
+      "location": {"type": "Point", "coordinates": [127.0338292, 37.4995811]},
+      "location_description": "서울 역삼역 3번출구",
+      "location_attribution": "Google Maps",
+      "location_note": "Fictional demo stall at a public landmark reference point, not a verified business position.",
+      "offerings": [{"filling": "pizza", "label": "피자"}],
+      "texture": ["soft"],
+      "description": "폭신한 반죽 속에 토마토소스와 치즈를 넣은 피자붕어빵.",
+      "queue_note": "대기 약 3분이라는 가상 설정. 실시간 영업 정보 아님.",
+      "search_text": "역삼역 3번출구 피자붕어빵. 서울 강남구 역삼동. 피자 속재료, 고소한 치즈와 토마토소스. 두툼하고 폭신한 반죽. 줄이 짧아 빨리 포장하기 좋다. pizza tomato cheese fluffy dough short queue. 가상 데모 가게."
+    },
+    {
+      "_id": "stall-seoul-queue",
+      "name": "강남역 지하쇼핑센터 입구 붕어빵",
+      "neighborhood": "서울 강남구 역삼동",
+      "location": {"type": "Point", "coordinates": [127.0277184, 37.497973]},
+      "location_description": "서울 강남역 지하쇼핑센터",
+      "location_attribution": "Google Maps",
+      "location_note": "Fictional demo stall at a public landmark reference point, not a verified business position.",
+      "offerings": [{"filling": "custard", "label": "슈크림"}, {"filling": "pizza", "label": "피자"}],
+      "texture": ["crispy"],
+      "description": "겉이 바삭한 슈크림과 피자 붕어빵. 퇴근 시간에는 오래 기다리는 설정.",
+      "queue_note": "대기 약 20분이라는 가상 설정. 실시간 영업 정보 아님.",
+      "search_text": "강남역 지하쇼핑센터 입구 붕어빵. 서울 강남구 역삼동. 슈크림과 피자 판매. 겉은 바삭하지만 퇴근 시간 줄이 길고 대기가 오래 걸린다. crispy custard pizza long queue twenty minute wait. 가상 데모 가게."
+    },
+    {
+      "_id": "stall-seoul-outside",
+      "name": "선릉역 앞 팥붕어빵",
+      "neighborhood": "서울 강남구 대치동",
+      "location": {"type": "Point", "coordinates": [127.048957, 37.504487]},
+      "location_description": "서울 선릉역",
+      "location_attribution": "Google Maps",
+      "location_note": "Fictional demo stall at a public landmark reference point, not a verified business position.",
+      "offerings": [{"filling": "red_bean", "label": "팥"}],
+      "texture": ["crispy"],
+      "description": "팥소가 듬뿍 들어간 바삭한 붕어빵. 행사장 반경 1.5km 밖의 비교 대상.",
+      "queue_note": "대기 약 3분이라는 가상 설정. 실시간 영업 정보 아님.",
+      "search_text": "선릉역 앞 팥붕어빵. 서울 강남구 대치동. 달콤한 팥소가 가득한 바삭한 붕어빵. red bean crispy crust. 과학기술회관 행사장 반경 1.5km 밖 비교용 가상 데모 가게."
     }
   ],
   "visits": [
-    {
-      "_id": "visit-custard-last-week",
-      "user_id": "demo-user",
-      "stall_id": "stall-yeonnam-demo",
-      "stall_name": "연남 붕어빵 (데모)",
-      "neighborhood": "연남동",
-      "days_ago": 3,
-      "filling": "custard",
-      "filling_label": "슈크림",
-      "texture": "crispy outside, soft inside",
-      "rating": 5,
-      "note": "겉은 바삭하고 속은 부드러웠다."
-    },
-    {
-      "_id": "visit-red-bean",
-      "user_id": "demo-user",
-      "stall_id": "stall-mangwon-demo",
-      "stall_name": "망원 붕어빵 (데모)",
-      "neighborhood": "망원동",
-      "days_ago": 10,
-      "filling": "red_bean",
-      "filling_label": "팥",
-      "texture": "crispy",
-      "rating": 4,
-      "note": "꼬리 부분이 특히 바삭했다."
-    },
-    {
-      "_id": "visit-pizza",
-      "user_id": "demo-user",
-      "stall_id": "stall-hapjeong-demo",
-      "stall_name": "합정 붕어빵 (데모)",
-      "neighborhood": "합정동",
-      "days_ago": 2,
-      "filling": "pizza",
-      "filling_label": "피자",
-      "texture": "soft",
-      "rating": 3,
-      "note": "재미있는 맛이지만 다음에는 팥이나 슈크림을 먹고 싶다."
-    }
+    {"_id": "visit-seoul-crispy-3", "user_id": "demo-user", "stall_id": "stall-seoul-crispy", "stall_name": "강남역 4번출구 황금잉어빵", "neighborhood": "서울 강남구 역삼동", "days_ago": 3, "filling": "custard", "rating": 5, "note": "슈크림이 꼬리 끝까지 가득하고 얇은 껍질이 파삭했다."},
+    {"_id": "visit-seoul-crispy-10", "user_id": "demo-user", "stall_id": "stall-seoul-crispy", "stall_name": "강남역 4번출구 황금잉어빵", "neighborhood": "서울 강남구 역삼동", "days_ago": 10, "filling": "red_bean", "rating": 4, "note": "팥소가 달지 않고 꼬리가 바삭했다."},
+    {"_id": "visit-seoul-crispy-20", "user_id": "demo-user", "stall_id": "stall-seoul-crispy", "stall_name": "강남역 4번출구 황금잉어빵", "neighborhood": "서울 강남구 역삼동", "days_ago": 20, "filling": "red_bean", "rating": 5, "note": "퇴근길에 다시 들른 곳. 얇은 반죽이 마음에 들었다."},
+    {"_id": "visit-seoul-pizza-5", "user_id": "demo-user", "stall_id": "stall-seoul-pizza", "stall_name": "역삼역 3번출구 피자붕어빵", "neighborhood": "서울 강남구 역삼동", "days_ago": 5, "filling": "pizza", "rating": 4, "note": "치즈와 토마토소스가 들어 있었다. 기다리지 않고 샀다."},
+    {"_id": "visit-seoul-pizza-15", "user_id": "demo-user", "stall_id": "stall-seoul-pizza", "stall_name": "역삼역 3번출구 피자붕어빵", "neighborhood": "서울 강남구 역삼동", "days_ago": 15, "filling": "pizza", "rating": 3, "note": "반죽이 폭신했다. 다음에는 더 바삭한 것도 먹어보고 싶다."},
+    {"_id": "visit-seoul-venue-12", "user_id": "demo-user", "stall_id": "stall-seoul-venue", "stall_name": "과학기술회관 앞 붕어빵", "neighborhood": "서울 강남구 역삼동", "days_ago": 12, "filling": "custard", "rating": 3, "note": "가까워서 들른 곳. 부드럽고 두꺼운 반죽이었다."}
   ],
   "profiles": [
-    {
-      "_id": "demo-user",
-      "preferences": {
-        "favorite_fillings": ["custard", "red_bean"],
-        "preferred_texture": ["crispy"],
-        "bite_order": "tail_first"
-      },
-      "summary": "슈크림과 팥을 좋아하고, 바삭한 꼬리부터 먹는 편."
-    }
-  ],
-  "playbooks": [
-    {
-      "_id": "recommend_stall:1.0",
-      "task": "recommend_stall",
-      "version": "1.0",
-      "steps": [
-        "사용자의 확인된 속재료와 식감 선호를 확인한다.",
-        "현재 위치가 없으면 위치를 묻고, 있으면 선호 속재료가 있는 가까운 가게를 찾는다.",
-        "최근 방문한 가게는 후순위로 둔다.",
-        "대기 정보가 있으면 함께 알리고, 실시간 정보가 아님을 밝힌다."
-      ],
-      "created_at": "2026-11-20T00:00:00Z"
-    }
+    {"_id": "demo-user", "preferences": {"favorite_fillings": ["red_bean"], "preferred_texture": ["crispy"], "bite_order": "tail_first"}}
   ]
 }
-

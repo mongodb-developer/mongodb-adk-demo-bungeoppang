@@ -18,7 +18,8 @@ Suggested 40-minute presentation:
 |---|---|
 | 0–6 | Meet the agent and explain why it needs memory |
 | 6–10 | Short-term and long-term memory; semantic, episodic, and procedural memory |
-| 10–15 | Memory lifecycle and CRUD; MongoDB documents, integrated retrieval, and Voyage AI models |
+| 10–12 | Memory design: lifecycle, creation rules, and preference updates |
+| 12–15 | MongoDB for agent memory: documents, integrated retrieval, Voyage AI models, and Automated Embedding |
 | 15–18 | MongoDB's Google ADK integration and application-defined memory design |
 | 18–24 | Map the agent's questions to memory stores and retrieval methods |
 | 24–36 | Live chat alongside MongoDB documents: write, restore, retrieve, and search |

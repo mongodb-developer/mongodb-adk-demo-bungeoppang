@@ -1,4 +1,4 @@
-# MongoDB ADK Agent Demo
+# MongoDB ADK Demo: Bungeoppang Agent
 
 [한국어](README.ko.md)
 

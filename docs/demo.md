@@ -1,0 +1,190 @@
+# Demo walkthrough
+
+[한국어](ko/demo.md) · [Setup](setup.md) · [Memory model](memory.md) · [Tool reference](tools.md)
+
+The scenario follows someone looking for bungeoppang after the event: set current constraints, report a stall, record a visit, confirm a preference, restore the session, then retrieve memories in a new conversation.
+
+- **Screens:** ADK Web chat, Events, and State, alongside MongoDB collection queries.
+- **Data:** all stalls, visits, and queue times are fictional. Coordinates are public-landmark reference points, not verified businesses or live operating locations.
+- **Evidence:** inspect tool responses and stored documents, not just the model's answer.
+
+The English prompts below are translations of the [Korean rehearsal script](ko/demo.md), which was used for the live rehearsal. Retain the Korean stall names, neighborhoods, and addresses exactly: stall identity depends on name and neighborhood. Rehearse translated prompts with your selected model before presenting.
+
+The seed data and the agent's filling-name guidance remain Korean-oriented; translating the documentation does not localize the application.
+
+## Venue datasets
+
+| Item | GDG DevFest Seoul | GDG DevFest Incheon |
+|---|---|---|
+| Venue | Korea Science and Technology Center | Songdo Convensia |
+| Address | 서울 강남구 테헤란로7길 22 | 인천광역시 연수구 송도동 센트럴로 123 |
+| Location description for queries | 서울특별시 강남구 테헤란로7길 22 | 인천 연수구 센트럴로 123 송도컨벤시아 |
+| Seed selection | `--venue seoul` | `--venue incheon` |
+| Stall neighborhood | 서울 강남구 역삼동 | 인천 연수구 송도동 |
+| Stall to register during the demo | 과학기술회관 정문 옆 피자붕어빵 | 송도컨벤시아 정문 옆 피자붕어빵 |
+
+For Seoul lookups, use the street address without the building name. Some queries with the building name produced partial matches in Google Maps.
+
+### Stall placement
+
+Distances are approximate straight-line distances from the venue's query reference point, not walking distances to an entrance.
+
+| Role | Seoul | Incheon | Searchable characteristics |
+|---|---|---|---|
+| Closest stall | 과학기술회관 앞 붕어빵 · about 0 m | 송도컨벤시아 앞 붕어빵 · about 0 m | Custard, thick and fluffy batter |
+| Crisp-shell search target | 강남역 4번출구 황금잉어빵 · about 729 m | 인천대입구역 앞 황금잉어빵 · about 695 m | Red bean/custard, thin crisp shell, cream to the tail |
+| Short-wait pizza stall | 역삼역 3번출구 피자붕어빵 · about 322 m | 송도 센트럴파크 남쪽 입구 피자붕어빵 · about 722 m | Pizza filling, soft batter, short queue |
+| Long-wait stall | 강남역 지하쇼핑센터 입구 붕어빵 · about 420 m | 센트럴파크역 앞 붕어빵 · about 1,161 m | Custard/pizza, crisp shell, fictional 20-minute wait |
+| Outside-radius comparison | 선릉역 앞 팥붕어빵 · about 1,664 m | 동막역 앞 팥붕어빵 · about 2,607 m | Red bean; excluded from a 1.5 km search |
+
+- Google marked the Incheon National University Station lookup as a partial match. Its station reference point was selected manually for the seed, not accepted by the runtime geocoder; it is not an exit-level location.
+- The stall named for Central Park's south entrance uses the reference point at 컨벤시아대로 160, not a surveyed entrance location.
+- Initial documents: five stalls, six visits, and one profile.
+- Visit distribution: three at the crisp-shell stall, two at the pizza stall, and one at the venue stall.
+- Visit times: 3, 5, 10, 12, 15, and 20 days before seeding.
+- Custard visits in the last seven days: one, at the crisp-shell stall, three days before seeding.
+- Initial preferences: red bean, crisp texture, and eating from the tail first.
+
+## Resetting and switching venues
+
+Reuse the same database and indexes to stay within Atlas search-index limits and avoid mixing venues in searches and visit summaries.
+
+1. Stop ADK Web, Streamlit, and terminal agents.
+2. Select a venue and reset/reseed the data.
+3. Check that the search indexes are READY and the selected venue's documents are actually searchable.
+4. Start the UI with the same `MONGODB_DATABASE`.
+
+```bash
+# Seoul
+uv run python -m bungeo_agent.seed_data --venue seoul --reset
+
+# Incheon: choose this instead of Seoul
+uv run python -m bungeo_agent.seed_data --venue incheon --reset
+```
+
+**`--reset` deletes demo documents, including sessions and events. Use it only in a dedicated demo database.**
+
+- **Deleted:** `stalls`, `visits`, `profiles`, `sessions`, `events`, `app_states`, `user_states`, and the legacy demo collections `memories`, `sightings`, and `playbooks`.
+- **Preserved:** the database, indexes, and all other collections.
+- **Without `--reset`:** upsert by seed ID and preserve existing stall notes/reports; seeded visit times and the profile are overwritten with seed values.
+- **Seed files:** [Seoul](../src/bungeo_agent/data/seed.json), [Incheon](../src/bungeo_agent/data/seed_incheon.json).
+
+Start the app:
+
+```bash
+uv run adk web \
+  --session_service_uri=bungeo-mongodb://sessions \
+  dev/adk_web
+```
+
+In `boongeo_web`, use the same Web user for sessions A and B. Domain tools use the fixed ID `demo-user`, separately from the Web session's user ID.
+
+## 1. Save and read current constraints
+
+Start session A. Seoul prompt:
+
+> I'm at 서울특별시 강남구 테헤란로7길 22. I'd like custard bungeoppang today. Remember this location and filling for this conversation, and find stalls within 1.5 km.
+
+Incheon prompt:
+
+> I'm at 인천 연수구 센트럴로 123 송도컨벤시아. I'd like custard bungeoppang today. Remember this location and filling for this conversation, and find stalls within 1.5 km.
+
+- **Tools:** `remember_context` → `find_nearby_stalls`.
+- **State:** `working_context` contains the location description and `filling: "custard"`.
+- **Database:** decode the JSON in `sessions.state`; inspect tool calls and responses in `events`.
+- **Results:** three custard stalls, including the venue stall; the outside-radius red bean stall is excluded.
+- **Unchanged:** the saved red bean preference in `profiles`. Today's search constraints are separate from lasting preferences.
+
+## 2. Save and retrieve a stall report
+
+Seoul prompt:
+
+> I heard there's a stall called ‘과학기술회관 정문 옆 피자붕어빵’ in 서울 강남구 역삼동. Its location is 서울특별시 강남구 테헤란로7길 22. Apparently it sells pizza bungeoppang, and I'd like to try it. Save this stall information.
+
+Incheon prompt:
+
+> I heard there's a stall called ‘송도컨벤시아 정문 옆 피자붕어빵’ in 인천 연수구 송도동. Its location is 인천 연수구 센트럴로 123 송도컨벤시아. Apparently it sells pizza bungeoppang, and I'd like to try it. Save this stall information.
+
+- **Tool:** `record_stall`.
+- **Database:** a new `stalls` document with `pizza`, coordinates, location attribution, and `observations.source_type: "report"`.
+- **Unchanged:** six visits and the red bean preference. A stall report creates neither a visit nor a preference.
+
+Follow-up:
+
+> Using the same venue as the reference point, find pizza bungeoppang stalls within 1.5 km. Search for pizza instead of custard.
+
+- **Tools:** `remember_context` → `find_nearby_stalls`.
+- **Results:** three pizza stalls, including the new one.
+- **State:** location unchanged; filling changed to `pizza`.
+
+## 3. Record a visit
+
+Seoul prompt:
+
+> I just visited ‘과학기술회관 정문 옆 피자붕어빵’ in 서울 강남구 역삼동. I had pizza bungeoppang and give it 5 out of 5. The shell was crisp and the cheese stretched into long strings. The owner looked like G-Dragon.
+
+Incheon prompt:
+
+> I just visited ‘송도컨벤시아 정문 옆 피자붕어빵’ in 인천 연수구 송도동. I had pizza bungeoppang and give it 5 out of 5. The shell was crisp and the cheese stretched into long strings. The owner looked like G-Dragon.
+
+- **Tool:** `record_visit`.
+- **`visits`:** seven documents; the new visit contains the rating, note, and `source_session_id`.
+- **Link:** the visit's `stall_id` matches the `_id` registered in step 2.
+- **`stalls`:** the report remains, a note with `visit_id` is added, and `search_text` is updated.
+- **Unchanged:** six stalls; pizza is not automatically added to preferences.
+
+## 4. Save a confirmed preference
+
+> Pizza bungeoppang is my kind of thing. Add pizza to my favorite fillings, and keep red bean.
+
+- **Tool:** `update_preference`.
+- **Database:** `profiles.preferences.favorite_fillings` contains `red_bean` and `pizza`.
+- **Provenance:** `profiles.source_session_ids` includes session A.
+
+## 5. Restore the same session
+
+Save session A's ID, refresh, and reselect that session. Check the restored chat, State, and tool history, then ask:
+
+> What filling did I first say I wanted in this conversation?
+
+- **Expected answer:** custard from the first message, not pizza from the current working context.
+- **Evidence:** restored conversation and state, not a long-term memory search.
+- **Optional:** enter the same ID under **기존 세션 이어가기** ("Resume an existing session") in the [Streamlit helper](development.md#optional-streamlit-session-restoration).
+
+## 6. Read long-term memories in a new session
+
+Create session B for the same Web user, without copying the previous conversation.
+
+| Prompt | Tool | Expected result |
+|---|---|---|
+| "Where did I have custard bungeoppang in the last seven days?" | `find_recent_visit` | One visit, at the venue's crisp-shell stall |
+| "Which stall did I visit most in the last 30 days?" | `summarize_visits` | Crisp-shell stall: three; pizza stall: two; the other visited stalls: one each |
+| "What are my favorite fillings?" | `get_user_preferences` | Red bean and pizza |
+| "Show my pizza bungeoppang visits from the last seven days." | `find_recent_visit` | The seeded visit and the visit just recorded |
+
+In MongoDB, check that session B did not inherit A's `working_context`, while the long-term documents remain available.
+
+## 7. Compare search methods
+
+| Method | Prompt | What to check |
+|---|---|---|
+| Geospatial | "Find pizza bungeoppang stalls within 1.5 km of the venue's address." | `find_nearby_stalls` includes the new stall |
+| Hybrid | "Use hybrid search to find a stall where the thin shell crumbles like a cracker and the cream reaches the very end." | `mongodb_hybrid_search` retrieves the crisp-shell stall's description |
+| Vector | "Find stalls for the same description using mongodb_vector_search this time." | `mongodb_vector_search` retrieves similar descriptions despite different wording |
+
+Supply the venue's actual query address in the geospatial prompt: session B does not yet have a saved location.
+
+Final prompt:
+
+> Check my preferences and pick a pizza bungeoppang stall near the venue for today. I'd prefer somewhere with a short wait.
+
+- Check how the answer combines preferences, distance, and relevant visit history.
+- Rankings, scores, and natural-language tool selection can vary with the model and index state.
+- Search for new notes only after Atlas has indexed them. Immediately after a write, use document queries and geospatial search to verify it.
+- Distinguish hybrid search's `$search`, `$vectorSearch`, and `$rankFusion` from exact filling and distance filters.
+
+## Optional: keep only three recent stall notes
+
+- Record more visits at the same stall until the combined report/visit note count exceeds three.
+- Compare the full history in `visits` with the three-note subset in `stalls.observations`.
+- Reset before repeating the demo.

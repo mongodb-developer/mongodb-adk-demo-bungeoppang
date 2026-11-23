@@ -98,12 +98,14 @@ source = { editable = "." }
 dependencies = [
     { name = "google-adk", extra = ["mongodb"] },
     { name = "python-dotenv" },
-    { name = "streamlit" },
 ]
 
 [package.optional-dependencies]
 dev = [
     { name = "pytest" },
+]
+streamlit = [
+    { name = "streamlit" },
 ]
 
 [package.metadata]
@@ -111,9 +113,9 @@ requires-dist = [
     { name = "google-adk", extras = ["mongodb"], specifier = "==2.15.0" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=8,<9" },
     { name = "python-dotenv", specifier = ">=1.0,<2" },
-    { name = "streamlit", specifier = ">=1.40,<2" },
+    { name = "streamlit", marker = "extra == 'streamlit'", specifier = ">=1.40,<2" },
 ]
-provides-extras = ["dev"]
+provides-extras = ["dev", "streamlit"]
 
 [[package]]
 name = "certifi"

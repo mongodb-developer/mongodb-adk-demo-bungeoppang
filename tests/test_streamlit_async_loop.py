@@ -1,6 +1,6 @@
 import asyncio
 
-from bungeo_agent.async_loop import AsyncLoop
+from dev.streamlit.async_loop import AsyncLoop
 
 
 def test_async_loop_reuses_the_same_loop_across_calls() -> None:

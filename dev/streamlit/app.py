@@ -4,7 +4,7 @@ import time
 
 import streamlit as st
 
-from bungeo_agent.async_loop import AsyncLoop
+from async_loop import AsyncLoop
 from bungeo_agent.conversation import (
     create_session,
     messages_from_session,

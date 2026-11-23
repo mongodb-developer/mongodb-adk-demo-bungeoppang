@@ -11,12 +11,14 @@ requires-python = ">=3.11,<3.16"
 dependencies = [
     "google-adk[mongodb]==2.15.0",
     "python-dotenv>=1.0,<2",
-    "streamlit>=1.40,<2",
 ]
 
 [project.optional-dependencies]
 dev = [
     "pytest>=8,<9",
+]
+streamlit = [
+    "streamlit>=1.40,<2",
 ]
 
 [tool.setuptools.packages.find]
@@ -27,4 +29,5 @@ bungeo_agent = ["data/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 

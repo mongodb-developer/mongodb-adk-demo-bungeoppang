@@ -5,7 +5,7 @@ from pymongo import MongoClient
 from pymongo.database import Database
 
 
-APP_NAME = "bungeo_agent"
+APP_NAME = "boongeo_app"
 DEMO_USER_ID = "demo-user"
 
 

@@ -13,6 +13,7 @@
 |---|---|---|
 | `GEMINI_API_KEY` | Gemini Developer API 인증 | 필수 |
 | `GEMINI_MODEL` | 응답 생성 모델 | `gemini-3.5-flash-lite` |
+| `DEMO_THEME` | 시작 시 선택할 테마: `bungeoppang` 또는 `hongdoubing` | `bungeoppang` |
 | `MONGODB_URI` | Atlas 연결 URI | 필수 |
 | `MONGODB_DATABASE` | 시드·세션·도메인 데이터의 공통 DB | `bungeo_demo` |
 | `GOOGLE_MAPS_API_KEY` | 주소·지역 기준점 조회 | 위치 조회 시 필수 |
@@ -31,6 +32,8 @@
 - 무료 한도 초과 시 과금 가능. [사용량·과금](https://developers.google.com/maps/documentation/geocoding/usage-and-billing)과 [가격표](https://developers.google.com/maps/billing-and-pricing/pricing) 확인
 
 지역·주소 검색과 신규 가게의 좌표 저장에 사용. 이미 좌표가 있는 가게는 상세 위치를 새로 지정하지 않는 한 기존 좌표 유지. 조회 실패·부분 일치·다중 결과 시 임의 좌표 사용 없이 오류 반환.
+
+기본 테마는 한국어 응답·한국 지역 우선 검색 설정. [대만 테마](../demo-taiwan.md)는 영어 응답·대만 지역 우선 검색 설정.
 
 ## MongoDB Atlas
 

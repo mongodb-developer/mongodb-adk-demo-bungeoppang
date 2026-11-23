@@ -13,6 +13,7 @@
 |---|---|---|
 | `GEMINI_API_KEY` | Gemini Developer API authentication | Required |
 | `GEMINI_MODEL` | Response generation model | `gemini-3.5-flash-lite` |
+| `DEMO_THEME` | Startup theme: `bungeoppang` or `hongdoubing` | `bungeoppang` |
 | `MONGODB_URI` | Atlas connection URI | Required |
 | `MONGODB_DATABASE` | Shared database for seeds, sessions, and domain data | `bungeo_demo` |
 | `GOOGLE_MAPS_API_KEY` | Address and regional reference-point lookup | Required for location lookup |
@@ -31,6 +32,8 @@
 - Usage beyond the free allowance may incur charges. Check [usage and billing](https://developers.google.com/maps/documentation/geocoding/usage-and-billing) and [pricing](https://developers.google.com/maps/billing-and-pricing/pricing).
 
 The application uses geocoding for region/address searches and to save coordinates for new stalls. Existing stall coordinates are preserved unless a new location description is explicitly supplied. Failed lookups, partial matches, and multiple results produce errors; the application does not substitute guessed coordinates.
+
+The default theme requests Korean results with a Korea region bias. The [Taiwan theme](demo-taiwan.md) requests English results with a Taiwan region bias.
 
 ## MongoDB Atlas
 

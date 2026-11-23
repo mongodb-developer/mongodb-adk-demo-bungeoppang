@@ -12,6 +12,7 @@ The application is a single package, with modules for entrypoints, conversation 
 | [`tools.py`](../src/bungeo_agent/tools.py) | Visit, preference, working-context, stall-report, and geospatial tools |
 | [`stall_memory.py`](../src/bungeo_agent/stall_memory.py) | Stall identification, location resolution before writes, recent-note subset, and search-text updates |
 | [`geocoding.py`](../src/bungeo_agent/geocoding.py) | Google Maps requests, response validation, and error handling |
+| [`themes.py`](../src/bungeo_agent/themes.py) | Startup theme, filling vocabulary, supported preferences, and geocoding locale |
 | [`database.py`](../src/bungeo_agent/database.py) | MongoDB client/database access and demo app/user IDs |
 | [`runtime.py`](../src/bungeo_agent/runtime.py) | Agent, SessionService, and Runner construction |
 | [`conversation.py`](../src/bungeo_agent/conversation.py) | Session creation/restoration, restored chat messages, and turn execution |
@@ -32,6 +33,12 @@ The application is a single package, with modules for entrypoints, conversation 
 ADK Web is the main UI. It creates SessionService through the `bungeo-mongodb` factory in `services.py`. The terminal uses `create_runtime`. Both use the same agent and MongoDB configuration.
 
 The terminal and optional Streamlit UI look up a session's original app/user scope before resuming it with a matching Runner. Sessions saved under the former `bungeo_web` and `bungeo_agent` names retain their original scope. An ID that matches multiple scopes is rejected as ambiguous; a missing ID produces an error.
+
+## Demo themes
+
+`DEMO_THEME` selects `bungeoppang` (default: Korean, Seoul/Incheon) or `hongdoubing` (English, Taipei) before starting a process. Seed selection defaults to the theme's first venue; explicitly incompatible venues fail before database access.
+
+Themes share the memory schema, tools, indexes, and internal app/agent names. Hongdoubing supports custard, red bean, and taro, without bite-order preferences. The [Taiwan walkthrough](demo-taiwan.md) covers switching datasets. Restart processes and reset the dedicated demo data when switching; there is no per-session selector or cross-theme data isolation.
 
 ## Optional Streamlit session restoration
 
@@ -78,5 +85,6 @@ Unit tests replace external API and database access with test doubles. Validate 
 
 - English is the default: root `README.md` and `docs/*.md`.
 - Korean: `README.ko.md` and matching filenames under `docs/ko/`.
+- Scenario-specific guides, such as the Taiwan walkthrough, can be English-only. Language directories distinguish translations, not themes.
 - Keep commands, schemas, tool names, limits, and deletion warnings aligned, and retain each page's language-switch link.
 - Do not translate stall names, addresses, field names, or code values in sample data; they must remain recognizable in the actual dataset.

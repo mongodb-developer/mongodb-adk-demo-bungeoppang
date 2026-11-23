@@ -2,6 +2,8 @@
 
 [한국어](ko/demo.md) · [Setup](setup.md) · [Memory model](memory.md) · [Tool reference](tools.md)
 
+This page covers the default bungeoppang theme. For the English-language hongdoubing presentation at NTU, use the [Taiwan walkthrough](demo-taiwan.md).
+
 The scenario follows someone looking for bungeoppang after the event: set current constraints, report a stall, record a visit, confirm a preference, restore the session, then retrieve memories in a new conversation.
 
 - **Screens:** ADK Web chat, Events, and State, alongside MongoDB collection queries.

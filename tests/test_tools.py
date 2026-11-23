@@ -23,6 +23,63 @@ def _tool_context() -> SimpleNamespace:
     return SimpleNamespace(session=SimpleNamespace(id="session-123"))
 
 
+def test_hongdoubing_visit_saves_english_label_and_canonical_filling(
+    monkeypatch,
+) -> None:
+    monkeypatch.setenv("DEMO_THEME", "hongdoubing")
+    stalls = MagicMock()
+    existing = {
+        "_id": "stall-taipei-taro", "neighborhood": "Da'an District, Taipei",
+        "location": {"type": "Point", "coordinates": [121.5338416, 25.0168952]},
+    }
+    stalls.find.return_value.limit.return_value = [existing]
+    stalls.find_one_and_update.return_value = existing
+    visits = MagicMock()
+    monkeypatch.setattr(
+        tools, "get_database", lambda: FakeDatabase(stalls=stalls, visits=visits),
+    )
+    tools.record_visit(
+        "NTU Main Gate Taro Wheel Cakes", "Taro wheel cakes", 5,
+        "Soft, with plenty of taro.", _tool_context(),
+        neighborhood="Da'an District, Taipei",
+    )
+    saved = visits.insert_one.call_args.args[0]
+    assert saved["filling"] == "taro"
+    pipeline = stalls.find_one_and_update.call_args.args[1]
+    assert pipeline[0]["$set"]["offerings"]["$setUnion"][1]["$literal"] == [
+        {"filling": "taro", "label": "Taro"},
+    ]
+
+
+def test_hongdoubing_preference_normalizes_english_label(monkeypatch) -> None:
+    monkeypatch.setenv("DEMO_THEME", "hongdoubing")
+    profiles = MagicMock()
+    profiles.find_one_and_update.return_value = {}
+    monkeypatch.setattr(tools, "get_database", lambda: FakeDatabase(profiles=profiles))
+    tools.update_preference("favorite_fillings", "Red bean", _tool_context())
+    update = profiles.find_one_and_update.call_args.args[1]
+    assert update["$addToSet"]["preferences.favorite_fillings"] == "red_bean"
+
+
+@pytest.mark.parametrize(
+    ("category", "value", "action"),
+    [
+        ("bite_order", "tail_first", "set"),
+        ("favorite_fillings", "kimchi", "add"),
+        ("favorite_fillings", "pizza", "add"),
+    ],
+)
+def test_hongdoubing_rejects_korean_theme_preferences_before_writing(
+    monkeypatch, category, value, action,
+) -> None:
+    monkeypatch.setenv("DEMO_THEME", "hongdoubing")
+    database = MagicMock()
+    monkeypatch.setattr(tools, "get_database", database)
+    with pytest.raises(ValueError, match="category must be|Unsupported filling"):
+        tools.update_preference(category, value, _tool_context(), action)
+    database.assert_not_called()
+
+
 @pytest.fixture
 def stall_geocoder(monkeypatch) -> MagicMock:
     lookup = MagicMock(return_value=(37.41, 126.68))

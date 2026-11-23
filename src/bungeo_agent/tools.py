@@ -14,34 +14,15 @@ from bungeo_agent.stall_memory import (
     update_stall_from_visit,
     update_stall_knowledge,
 )
+from bungeo_agent.themes import get_theme
 
 
-FILLING_LABELS = {
-    "custard": "슈크림",
-    "red_bean": "팥",
-    "pizza": "피자",
-    "kimchi": "김치",
-}
-ALLOWED_FILLINGS = set(FILLING_LABELS)
-_FILLING_ALIASES = {
-    **{filling.replace("_", ""): filling for filling in FILLING_LABELS},
-    **{label: filling for filling, label in FILLING_LABELS.items()},
-    "custardcream": "custard",
-    "커스터드": "custard",
-}
 ALLOWED_TEXTURES = {"crispy", "soft", "moist", "chewy"}
 ALLOWED_BITE_ORDERS = {"head_first", "tail_first", "depends"}
-PREFERENCE_CATEGORIES = {
-    "favorite_fillings",
-    "preferred_texture",
-    "bite_order",
-}
 
 
 def _normalize_filling(value: str) -> str:
-    normalized = "".join(value.strip().casefold().split())
-    normalized = normalized.removesuffix("붕어빵").replace("_", "")
-    return _FILLING_ALIASES.get(normalized, value.strip().casefold())
+    return get_theme().normalize_filling(value)
 
 
 def _iso_dates(document: dict[str, Any]) -> dict[str, Any]:
@@ -54,14 +35,12 @@ def _iso_dates(document: dict[str, Any]) -> dict[str, Any]:
 def find_recent_visit(filling: str | None = None, days: int = 7) -> list[dict[str, Any]]:
     """Find the user's recent visits, optionally filtered by filling.
 
-    Filling values are custard, red_bean, pizza, or kimchi.
+    Supported filling IDs are listed in the agent instructions.
     """
     if not 1 <= days <= 90:
         raise ValueError("days must be between 1 and 90.")
     if filling is not None:
         filling = _normalize_filling(filling)
-        if filling not in ALLOWED_FILLINGS:
-            raise ValueError(f"Unsupported filling: {filling}.")
 
     query: dict[str, Any] = {
         "user_id": DEMO_USER_ID,
@@ -99,8 +78,6 @@ def record_visit(
     explicit location_description is provided. Never ask for coordinates.
     """
     filling = _normalize_filling(filling)
-    if filling not in ALLOWED_FILLINGS:
-        raise ValueError(f"filling must be one of {sorted(ALLOWED_FILLINGS)}.")
     if not 1 <= rating <= 5:
         raise ValueError("rating must be between 1 and 5.")
     if not stall_name.strip() or not note.strip():
@@ -130,7 +107,7 @@ def record_visit(
 
     def save_visit(session: ClientSession) -> tuple[dict[str, Any], dict[str, Any]]:
         stall = update_stall_from_visit(
-            database, visit, FILLING_LABELS[filling], session, location_fields
+            database, visit, get_theme().filling_labels[filling], session, location_fields
         )
         saved = {
             **visit,
@@ -171,8 +148,6 @@ def record_stall(
         raise ValueError("location_description must not be empty when provided.")
     if filling is not None:
         filling = _normalize_filling(filling)
-        if filling not in ALLOWED_FILLINGS:
-            raise ValueError(f"Unsupported filling: {filling}.")
 
     observation = {
         "source_type": "report",
@@ -189,7 +164,7 @@ def record_stall(
     )
     stall = update_stall_knowledge(
         database, stall_name.strip(), neighborhood.strip(), observation,
-        FILLING_LABELS[filling] if filling is not None else None,
+        get_theme().filling_labels[filling] if filling is not None else None,
         location_fields=location_fields,
     )
     return _iso_dates({
@@ -236,8 +211,7 @@ def summarize_visits(days: int = 120) -> list[dict[str, Any]]:
 def get_user_preferences() -> dict[str, Any]:
     """Return confirmed preferences using canonical filling IDs.
 
-    Filling IDs map to Korean labels as custard=슈크림, red_bean=팥,
-    pizza=피자, and kimchi=김치.
+    Filling labels are listed in the agent instructions.
     """
     profile = get_database()["profiles"].find_one(
         {"_id": DEMO_USER_ID},
@@ -254,16 +228,15 @@ def update_preference(
 ) -> dict[str, Any]:
     """Add, remove, or set a user preference after they confirm or correct it.
 
-    Categories: favorite_fillings, preferred_texture, bite_order. For
-    favorite_fillings, use custard (슈크림), red_bean (팥), pizza (피자), or
-    kimchi (김치); Korean filling names are accepted.
+    Supported categories and filling IDs are listed in the agent instructions.
+    Use add/remove for filling and texture lists. Bite order, when supported,
+    requires set.
     """
-    if category not in PREFERENCE_CATEGORIES:
-        raise ValueError(f"category must be one of {sorted(PREFERENCE_CATEGORIES)}.")
+    categories = get_theme().preference_categories
+    if category not in categories:
+        raise ValueError(f"category must be one of {sorted(categories)}.")
     if category == "favorite_fillings":
         value = _normalize_filling(value)
-        if value not in ALLOWED_FILLINGS:
-            raise ValueError(f"value must be one of {sorted(ALLOWED_FILLINGS)}.")
     if category == "preferred_texture" and value not in ALLOWED_TEXTURES:
         raise ValueError(f"value must be one of {sorted(ALLOWED_TEXTURES)}.")
 
@@ -315,8 +288,6 @@ def remember_context(
         raise ValueError("latitude must be between -90 and 90.")
     if longitude is not None and not -180 <= longitude <= 180:
         raise ValueError("longitude must be between -180 and 180.")
-    if filling is not None and filling not in ALLOWED_FILLINGS:
-        raise ValueError(f"Unsupported filling: {filling}.")
     if not any((location_description, filling, latitude is not None)):
         raise ValueError("Provide at least one location or filling constraint.")
 
@@ -378,8 +349,6 @@ def find_nearby_stalls(
         raise ValueError("latitude must be between -90 and 90.")
     if not -180 <= longitude <= 180:
         raise ValueError("longitude must be between -180 and 180.")
-    if filling is not None and filling not in ALLOWED_FILLINGS:
-        raise ValueError(f"Unsupported filling: {filling}.")
 
     database = get_database()
     near = {

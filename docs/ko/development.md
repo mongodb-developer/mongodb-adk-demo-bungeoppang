@@ -12,6 +12,7 @@
 | [`tools.py`](../../src/bungeo_agent/tools.py) | 방문·취향·현재 조건·가게·지리 검색 도구 |
 | [`stall_memory.py`](../../src/bungeo_agent/stall_memory.py) | 가게 식별, 좌표 조회 준비, 방문·제보 subset과 검색 문장 갱신 |
 | [`geocoding.py`](../../src/bungeo_agent/geocoding.py) | Google Maps 요청과 결과·오류 검증 |
+| [`themes.py`](../../src/bungeo_agent/themes.py) | 시작 시 테마, 속재료 명칭, 지원 취향, 지도 조회 언어·지역 |
 | [`database.py`](../../src/bungeo_agent/database.py) | MongoDB 클라이언트·DB 접근, 데모 앱·사용자 ID |
 | [`runtime.py`](../../src/bungeo_agent/runtime.py) | 에이전트·SessionService·Runner 구성 |
 | [`conversation.py`](../../src/bungeo_agent/conversation.py) | 세션 생성·복원, 대화 메시지 복원, 턴 실행 |
@@ -32,6 +33,12 @@
 주 실행 화면은 ADK Web. `services.py`의 `bungeo-mongodb` 팩토리로 SessionService 생성. 터미널은 `create_runtime` 사용. 두 경로 모두 같은 에이전트와 MongoDB 설정 사용.
 
 터미널과 선택적 Streamlit의 세션 ID 복원 시 DB에서 원래 앱·사용자 범위 확인 후 해당 Runner로 대화 재개. 과거 `bungeo_web`·`bungeo_agent` 이름의 세션도 원래 범위 유지. 여러 범위에서 같은 ID 발견 시 모호성 오류, 지정한 ID가 없으면 오류 표시.
+
+## 데모 테마
+
+프로세스 시작 전 `DEMO_THEME`로 `bungeoppang`(기본값: 한국어, 서울·인천) 또는 `hongdoubing`(영어, 타이베이) 선택. 시드의 기본 장소는 테마의 첫 번째 장소이며, 호환되지 않는 장소를 명시하면 DB 접근 전 오류.
+
+메모리 스키마·도구·인덱스·내부 앱과 에이전트 이름은 공통. 홍도우빙의 속재료는 커스터드·팥·타로이며 머리·꼬리 취향은 미지원. 데이터 전환은 [대만 데모 문서](../demo-taiwan.md) 참고. 전환 시 프로세스 재시작과 전용 데모 데이터 초기화 필요. 세션별 테마 선택이나 테마 간 데이터 격리는 미지원.
 
 ## 선택: Streamlit 세션 복원
 
@@ -78,5 +85,6 @@ uv run python -m bungeo_agent.seed_data --help
 
 - 기본 문서: 루트 `README.md`와 `docs/*.md`의 영어 문서
 - 한국어 문서: `README.ko.md`와 같은 파일명의 `docs/ko/*.md`
+- 대만 데모 등 시나리오별 문서는 영어 단독 작성 가능. 언어 디렉토리는 테마가 아닌 번역 구분용
 - 유지 기준: 양쪽 문서의 명령어·스키마·도구명·제한값·삭제 경고 일치, 각 페이지의 언어 전환 링크 유지
 - 예시 데이터: 실제 데이터와의 대응을 위해 가게명·주소·필드명·코드 값은 번역하지 않는 원칙

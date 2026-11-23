@@ -10,6 +10,8 @@ In this hands-on workshop, you'll use Google ADK and Gemini to build an agent th
 
 All seeded stalls, visits, and queue times are fictional.
 
+**Taiwan talk variant:** an [English-language hongdoubing demo](docs/demo-taiwan.md) with the same memory implementation, a dedicated Taipei dataset, and a presentation walkthrough.
+
 ## Requirements
 
 - Python 3.11–3.15 and [`uv`](https://docs.astral.sh/uv/)

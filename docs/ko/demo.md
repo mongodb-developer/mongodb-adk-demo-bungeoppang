@@ -2,6 +2,8 @@
 
 [English](../demo.md) · [환경 설정](setup.md) · [메모리 유형](memory.md) · [도구 일람](tools.md)
 
+기본 붕어빵 테마의 시연 문서. NTU 행사장의 영어 홍도우빙 발표는 [대만 데모 문서](../demo-taiwan.md) 참고.
+
 행사 후 붕어빵을 먹으러 가는 상황을 기준으로, 현재 조건 → 가게 제보 → 방문 → 취향 → 세션 복원 → 새 대화에서 조회 순서로 진행.
 
 - 화면: ADK Web의 채팅·Events·State, MongoDB 컬렉션 조회

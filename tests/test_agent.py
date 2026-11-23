@@ -29,6 +29,31 @@ def test_instruction_renders_working_context_as_readable_json(
         assert '\n  "location_description": "인천 연수구"' in encoded
 
 
+def test_hongdoubing_instruction_and_metadata_use_english(monkeypatch) -> None:
+    monkeypatch.setenv("DEMO_THEME", "hongdoubing")
+    prompt = _instruction(SimpleNamespace(state={}))
+    assert "Wheel Cake Guide" in prompt
+    assert "Respond in English." in prompt
+    assert "`taro`: Taro" in prompt
+    assert "Supported preference categories: favorite_fillings, preferred_texture." in prompt
+    assert "붕어" not in prompt
+    assert "`tail_first`" not in prompt
+    assert "pizza" not in prompt
+    client = MongoClient("mongodb://localhost", connect=False)
+    try:
+        agent = build_agent(client, "theme-test")
+        assert agent.name == "boongeo_agent"
+        assert "hongdoubing" in agent.description
+    finally:
+        client.close()
+
+
+def test_unknown_theme_fails_during_agent_construction(monkeypatch) -> None:
+    monkeypatch.setenv("DEMO_THEME", "unknown")
+    with pytest.raises(ValueError, match="DEMO_THEME must be"):
+        build_agent(Mock(spec=MongoClient), "theme-test")
+
+
 @pytest.mark.parametrize(
     ("tool_name", "index_args"),
     [

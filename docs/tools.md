@@ -2,6 +2,8 @@
 
 [한국어](ko/tools.md) · [Memory model](memory.md) · [Demo walkthrough](demo.md)
 
+Examples and food-specific preferences below use the default bungeoppang theme. The [Taiwan variant](demo-taiwan.md) uses the same tools with English labels, custard/red bean/taro fillings, and no bite-order category.
+
 - Eight application-defined tools and two tools from ADK's `MongoDbToolset`.
 - `tool_context` is injected by ADK, not supplied by the user.
 - Domain data uses the fixed user ID `demo-user`.

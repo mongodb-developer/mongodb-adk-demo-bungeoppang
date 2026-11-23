@@ -12,8 +12,13 @@ from pymongo.collection import Collection
 from pymongo.operations import SearchIndexModel
 
 from bungeo_agent.stall_memory import stall_search_text_stage
+from bungeo_agent.themes import get_theme
 
-SEED_FILES = {"seoul": "seed.json", "incheon": "seed_incheon.json"}
+SEED_FILES = {
+    "seoul": "seed.json",
+    "incheon": "seed_incheon.json",
+    "taipei": "seed_taipei.json",
+}
 DEMO_COLLECTIONS = (
     "stalls", "visits", "profiles", "sessions", "events", "app_states",
     "user_states", "memories", "sightings", "playbooks",
@@ -131,8 +136,15 @@ def _ensure_indexes(database: Any) -> None:
     )
 
 
-def seed_database(venue: str = "seoul", reset: bool = False) -> None:
+def seed_database(venue: str | None = None, reset: bool = False) -> None:
     load_dotenv()
+    theme = get_theme()
+    venue = venue if venue is not None else theme.venues[0]
+    if venue not in theme.venues:
+        raise ValueError(
+            f"Venue {venue!r} is not supported by DEMO_THEME={theme.name}. "
+            f"Use one of {list(theme.venues)}."
+        )
     uri = os.getenv("MONGODB_URI")
     if not uri:
         raise RuntimeError("Set MONGODB_URI. See .env.example.")
@@ -183,7 +195,10 @@ def seed_database(venue: str = "seoul", reset: bool = False) -> None:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Seed fictional DevFest demo data.")
-    parser.add_argument("--venue", choices=sorted(SEED_FILES), default="seoul")
+    parser.add_argument(
+        "--venue", choices=sorted(SEED_FILES),
+        help="Venue dataset; defaults to seoul or taipei according to DEMO_THEME.",
+    )
     parser.add_argument(
         "--reset",
         action="store_true",

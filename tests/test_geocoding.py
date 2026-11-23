@@ -39,6 +39,20 @@ def test_geocode_korean_region_uses_google_and_validates_coordinates(monkeypatch
     assert request.call_args.kwargs["timeout"] == 10
 
 
+def test_hongdoubing_geocoding_uses_taiwan_bias_and_english(monkeypatch) -> None:
+    monkeypatch.setenv("DEMO_THEME", "hongdoubing")
+    request = _response(monkeypatch, {
+        "status": "OK",
+        "results": [{"geometry": {"location": {"lat": 25.0188448, "lng": 121.5367001}}}],
+    })
+    assert geocoding.geocode_location("NTU, Taipei, Taiwan") == (
+        25.0188448, 121.5367001,
+    )
+    parameters = parse_qs(urlparse(request.call_args.args[0]).query)
+    assert parameters["language"] == ["en"]
+    assert parameters["region"] == ["tw"]
+
+
 @pytest.mark.parametrize(
     ("payload", "error", "message"),
     [

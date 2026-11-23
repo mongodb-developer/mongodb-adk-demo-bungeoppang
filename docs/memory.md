@@ -4,6 +4,8 @@
 
 Short-term memory holds the current conversation and its working constraints. Long-term memory holds stall information, visits, and preferences. The JSON below illustrates the stored document shapes; Korean sample values are retained to match the demo.
 
+Examples use the default bungeoppang theme. The [Taiwan variant](demo-taiwan.md) shares these document structures, but uses its own filling vocabulary and omits the bite-order preference.
+
 Here, short-term means session-scoped, not automatically expired or deleted.
 
 By content, visits are **episodic memory**, while stall knowledge and preferences are **semantic memory**. A separate store for **procedural memory**—knowledge of how to perform a task—is outside this demo's implementation scope.

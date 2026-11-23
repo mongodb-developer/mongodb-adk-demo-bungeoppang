@@ -12,8 +12,12 @@ from bungeo_agent.seed_data import (
 )
 
 
-@pytest.mark.parametrize("venue", ["seoul", "incheon"])
-def test_seed_data_has_one_recent_custard_answer_and_clear_visit_winner(venue) -> None:
+@pytest.mark.parametrize(
+    ("venue", "alternative"), [("seoul", "pizza"), ("incheon", "pizza"), ("taipei", "taro")],
+)
+def test_seed_data_has_one_recent_custard_answer_and_clear_visit_winner(
+    venue, alternative,
+) -> None:
     seed = load_seed_data(venue)
     stalls = {stall["_id"]: stall for stall in seed["stalls"]}
     recent = [
@@ -31,7 +35,7 @@ def test_seed_data_has_one_recent_custard_answer_and_clear_visit_winner(venue) -
     counts = Counter(visit["stall_id"] for visit in seed["visits"])
     assert counts.most_common() == [
         (f"stall-{venue}-crispy", 3),
-        (f"stall-{venue}-pizza", 2),
+        (f"stall-{venue}-{alternative}", 2),
         (f"stall-{venue}-venue", 1),
     ]
 
@@ -41,6 +45,7 @@ def test_seed_data_has_one_recent_custard_answer_and_clear_visit_winner(venue) -
     [
         ("seoul", (127.0306229, 37.500961)),
         ("incheon", (126.6465638, 37.3887576)),
+        ("taipei", (121.5367001, 25.0188448)),
     ],
 )
 def test_seeded_stalls_cover_nearby_filters_and_radius_boundary(venue, center) -> None:
@@ -77,6 +82,46 @@ def test_seeded_stalls_cover_nearby_filters_and_radius_boundary(venue, center) -
 def test_seed_data_rejects_unknown_venue() -> None:
     with pytest.raises(ValueError, match="venue must be"):
         load_seed_data("../unknown")
+
+
+def test_hongdoubing_seed_defaults_to_taipei_without_bite_order(monkeypatch) -> None:
+    from bungeo_agent import seed_data
+
+    client = MagicMock()
+    database = client.__enter__.return_value.__getitem__.return_value
+    monkeypatch.setenv("DEMO_THEME", "hongdoubing")
+    monkeypatch.setenv("MONGODB_URI", "mongodb://localhost")
+    monkeypatch.setattr(seed_data, "load_dotenv", lambda: None)
+    monkeypatch.setattr(seed_data, "MongoClient", lambda *_args, **_kwargs: client)
+    monkeypatch.setattr(seed_data, "_ensure_indexes", MagicMock())
+
+    seed_data.seed_database()
+
+    saved = database["profiles"].replace_one.call_args.args[1]
+    assert saved["preferences"] == {
+        "favorite_fillings": ["red_bean"], "preferred_texture": ["crispy"],
+    }
+    stall_ids = {
+        call.args[0]["_id"] for call in database["stalls"].update_one.call_args_list
+    }
+    assert stall_ids == {stall["_id"] for stall in load_seed_data("taipei")["stalls"]}
+
+
+@pytest.mark.parametrize(
+    ("theme", "venue"), [("hongdoubing", "seoul"), ("bungeoppang", "taipei")],
+)
+def test_mismatched_theme_and_venue_fail_before_database_access(
+    monkeypatch, theme, venue,
+) -> None:
+    from bungeo_agent import seed_data
+
+    client = MagicMock()
+    monkeypatch.setenv("DEMO_THEME", theme)
+    monkeypatch.setattr(seed_data, "load_dotenv", lambda: None)
+    monkeypatch.setattr(seed_data, "MongoClient", client)
+    with pytest.raises(ValueError, match="not supported by DEMO_THEME"):
+        seed_data.seed_database(venue, reset=True)
+    client.assert_not_called()
 
 
 @pytest.mark.parametrize("reset", [False, True])

@@ -5,6 +5,8 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import urlopen
 
+from bungeo_agent.themes import get_theme
+
 
 def geocode_location(location_description: str) -> tuple[float, float]:
     """Resolve a single unambiguous address or administrative-area reference point."""
@@ -16,9 +18,13 @@ def geocode_location(location_description: str) -> tuple[float, float]:
         raise RuntimeError(
             "Set GOOGLE_MAPS_API_KEY and enable Google Maps Geocoding API with billing."
         )
-    parameters = urlencode(
-        {"address": address, "language": "ko", "region": "kr", "key": api_key}
-    )
+    theme = get_theme()
+    parameters = urlencode({
+        "address": address,
+        "language": theme.geocoding_language,
+        "region": theme.geocoding_region,
+        "key": api_key,
+    })
     try:
         with urlopen(
             f"https://maps.googleapis.com/maps/api/geocode/json?{parameters}",

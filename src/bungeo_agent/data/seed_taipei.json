@@ -1,0 +1,85 @@
+{
+  "stalls": [
+    {
+      "_id": "stall-taipei-venue",
+      "name": "NTU Liberal Arts Hall Wheel Cakes",
+      "neighborhood": "Da'an District, Taipei",
+      "location": {"type": "Point", "coordinates": [121.5367001, 25.0188448]},
+      "location_description": "National Taiwan University Liberal Arts Teaching Hall, Taipei, Taiwan",
+      "location_attribution": "Google Maps",
+      "location_note": "Fictional demo stall at the building reference point, not a verified business or the south entrance.",
+      "offerings": [{"filling": "custard", "label": "Custard"}],
+      "texture": ["soft"],
+      "description": "Custard wheel cakes near the talk venue, with thick, fluffy batter and a soft shell.",
+      "queue_note": "Fictional two-minute wait, not live queue information.",
+      "search_text": "NTU Liberal Arts Hall Wheel Cakes. Da'an District, Taipei. Hongdoubing near the National Taiwan University Liberal Arts Teaching Hall. Custard filling, thick fluffy batter and a soft shell rather than a thin crisp crust. Quick takeaway after the talk. Fictional demo stall."
+    },
+    {
+      "_id": "stall-taipei-crispy",
+      "name": "Gongguan Station Crispy Wheel Cakes",
+      "neighborhood": "Da'an District, Taipei",
+      "location": {"type": "Point", "coordinates": [121.5361853, 25.0131563]},
+      "location_description": "Gongguan MRT Station, Taipei, Taiwan",
+      "location_attribution": "Google Maps",
+      "location_note": "Fictional demo stall at the station reference point, not a verified business or a specific exit.",
+      "offerings": [{"filling": "custard", "label": "Custard"}, {"filling": "red_bean", "label": "Red bean"}],
+      "texture": ["crispy", "moist"],
+      "description": "A thin, crackly shell with custard right up to the edges. Red bean is also available.",
+      "queue_note": "Fictional five-minute wait, not live queue information.",
+      "search_text": "Gongguan Station Crispy Wheel Cakes. Da'an District, Taipei. Hongdoubing with custard or red bean. Thin crackly crisp shell, generous filling right up to the edges, moist inside. A delicate crust rather than thick fluffy batter. Fictional demo stall."
+    },
+    {
+      "_id": "stall-taipei-taro",
+      "name": "NTU Main Gate Taro Wheel Cakes",
+      "neighborhood": "Da'an District, Taipei",
+      "location": {"type": "Point", "coordinates": [121.5338416, 25.0168952]},
+      "location_description": "National Taiwan University Main Gate, Taipei, Taiwan",
+      "location_attribution": "Google Maps",
+      "location_note": "Fictional demo stall at a public landmark reference point, not a verified business position.",
+      "offerings": [{"filling": "taro", "label": "Taro"}],
+      "texture": ["soft"],
+      "description": "Soft wheel cakes with thick mashed-taro filling near the NTU main gate.",
+      "queue_note": "Fictional three-minute wait, not live queue information.",
+      "search_text": "NTU Main Gate Taro Wheel Cakes. Da'an District, Taipei. Hongdoubing with mashed taro, soft fluffy batter and a short queue. Quick takeaway near the National Taiwan University main gate. Fictional demo stall."
+    },
+    {
+      "_id": "stall-taipei-queue",
+      "name": "Taipower Building Station Wheel Cakes",
+      "neighborhood": "Zhongzheng District, Taipei",
+      "location": {"type": "Point", "coordinates": [121.5289014, 25.0199806]},
+      "location_description": "Taipower Building MRT Station, Taipei, Taiwan",
+      "location_attribution": "Google Maps",
+      "location_note": "Fictional demo stall at the station reference point, not a verified business or a specific exit.",
+      "offerings": [{"filling": "custard", "label": "Custard"}, {"filling": "red_bean", "label": "Red bean"}],
+      "texture": ["crispy"],
+      "description": "Crisp custard and red bean wheel cakes with a long afternoon queue.",
+      "queue_note": "Fictional twenty-minute wait, not live queue information.",
+      "search_text": "Taipower Building Station Wheel Cakes. Zhongzheng District, Taipei. Hongdoubing with custard or red bean and a crisp shell. A long afternoon queue with a twenty-minute wait in this fictional scenario. Not a quick takeaway choice. Fictional demo stall."
+    },
+    {
+      "_id": "stall-taipei-outside",
+      "name": "CKS Memorial Hall Red Bean Wheel Cakes",
+      "neighborhood": "Zhongzheng District, Taipei",
+      "location": {"type": "Point", "coordinates": [121.5201832, 25.035502]},
+      "location_description": "Chiang Kai-shek Memorial Hall, Taipei, Taiwan",
+      "location_attribution": "Google Maps",
+      "location_note": "Fictional demo stall at a public landmark reference point, not a verified business position.",
+      "offerings": [{"filling": "red_bean", "label": "Red bean"}],
+      "texture": ["crispy"],
+      "description": "Crisp wheel cakes with generous red bean filling, outside the venue's 1.5 km search radius.",
+      "queue_note": "Fictional three-minute wait, not live queue information.",
+      "search_text": "CKS Memorial Hall Red Bean Wheel Cakes. Zhongzheng District, Taipei. Hongdoubing with generous sweet red bean filling and a crisp crust. Outside the NTU Liberal Arts Teaching Hall's 1.5 km radius, for distance-filter comparison. Fictional demo stall."
+    }
+  ],
+  "visits": [
+    {"_id": "visit-taipei-crispy-3", "user_id": "demo-user", "stall_id": "stall-taipei-crispy", "stall_name": "Gongguan Station Crispy Wheel Cakes", "neighborhood": "Da'an District, Taipei", "days_ago": 3, "filling": "custard", "rating": 5, "note": "The thin shell crackled, and the custard went right up to the edges."},
+    {"_id": "visit-taipei-crispy-10", "user_id": "demo-user", "stall_id": "stall-taipei-crispy", "stall_name": "Gongguan Station Crispy Wheel Cakes", "neighborhood": "Da'an District, Taipei", "days_ago": 10, "filling": "red_bean", "rating": 4, "note": "The red bean filling was not too sweet, and the edges were crisp."},
+    {"_id": "visit-taipei-crispy-20", "user_id": "demo-user", "stall_id": "stall-taipei-crispy", "stall_name": "Gongguan Station Crispy Wheel Cakes", "neighborhood": "Da'an District, Taipei", "days_ago": 20, "filling": "red_bean", "rating": 5, "note": "Stopped here on my way home again. I liked the thin shell."},
+    {"_id": "visit-taipei-taro-5", "user_id": "demo-user", "stall_id": "stall-taipei-taro", "stall_name": "NTU Main Gate Taro Wheel Cakes", "neighborhood": "Da'an District, Taipei", "days_ago": 5, "filling": "taro", "rating": 4, "note": "Thick mashed-taro filling. Bought it without much waiting."},
+    {"_id": "visit-taipei-taro-15", "user_id": "demo-user", "stall_id": "stall-taipei-taro", "stall_name": "NTU Main Gate Taro Wheel Cakes", "neighborhood": "Da'an District, Taipei", "days_ago": 15, "filling": "taro", "rating": 3, "note": "The batter was fluffy. Next time I want something with a crisper shell."},
+    {"_id": "visit-taipei-venue-12", "user_id": "demo-user", "stall_id": "stall-taipei-venue", "stall_name": "NTU Liberal Arts Hall Wheel Cakes", "neighborhood": "Da'an District, Taipei", "days_ago": 12, "filling": "custard", "rating": 3, "note": "Conveniently close to the hall, with thick, soft batter."}
+  ],
+  "profiles": [
+    {"_id": "demo-user", "preferences": {"favorite_fillings": ["red_bean"], "preferred_texture": ["crispy"]}}
+  ]
+}

@@ -2,6 +2,8 @@
 
 [English](../tools.md) · [메모리 유형](memory.md) · [데모 흐름](demo.md)
 
+아래 예시와 음식별 취향은 기본 붕어빵 테마 기준. [대만 변형](../demo-taiwan.md)은 같은 도구에 영어 표시명과 커스터드·팥·타로 속재료를 적용하며, 머리·꼬리 취향은 미지원.
+
 - 직접 구현 8개와 ADK `MongoDbToolset` 제공 2개
 - `tool_context`: 사용자 입력이 아닌 ADK 주입 컨텍스트
 - 도메인 데이터의 사용자: `demo-user` 고정

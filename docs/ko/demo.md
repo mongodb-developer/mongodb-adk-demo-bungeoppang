@@ -89,7 +89,7 @@ uv run adk web \
 
 > 지금 인천 연수구 센트럴로 123 송도컨벤시아에 있어. 오늘은 슈크림으로 먹고 싶어. 이 위치와 속재료를 이번 대화 조건으로 기억하고, 반경 1.5km 안에서 찾아줘.
 
-- 도구: `remember_context` → `find_nearby_stalls`
+- 도구: `find_nearby_stalls` (`remember_context`가 먼저 호출될 수도 있음)
 - State: `working_context`의 위치 설명·`filling: "custard"`
 - DB: `sessions.state`를 JSON으로 해석한 값, `events`의 도구 호출·응답
 - 결과: 행사장 앞 가게를 포함한 슈크림 가게 3개, 반경 밖 팥붕어빵 제외
@@ -113,7 +113,7 @@ uv run adk web \
 
 > 같은 행사장 기준으로 반경 1.5km 안의 피자붕 가게를 찾아줘. 슈크림 말고 피자로 검색해줘.
 
-- 도구: `remember_context` → `find_nearby_stalls`
+- 도구: `find_nearby_stalls` (`remember_context`가 먼저 호출될 수도 있음)
 - 결과: 새 가게를 포함한 피자붕 가게 3개
 - State: 위치 유지, 속재료만 `pizza`로 변경
 
@@ -132,6 +132,7 @@ uv run adk web \
 - 연결: 방문의 `stall_id`와 2단계 가게 `_id` 일치
 - `stalls`: 기존 제보 유지, `visit_id`가 있는 메모 추가, `search_text` 갱신
 - 유지 조건: 가게 6개, 피자 취향 자동 추가 없음
+- 답변 오류 시: `events`와 `visits`에서 저장 여부를 먼저 확인. 저장됐다면 같은 방문 발화를 재전송하지 않음
 
 ## 4. 취향 저장
 

@@ -23,6 +23,8 @@
 - Obtain an API key from [Google AI Studio](https://aistudio.google.com/app/apikey).
 - The Google Gen AI SDK reads `GEMINI_API_KEY` to access the Gemini Developer API.
 - No separate ADK credential object or Google Cloud service account authentication is required.
+- A Gemini HTTP 503 is retried at the individual model-request boundary, up to three attempts. Tools and whole conversation turns are not replayed; persistent errors still surface.
+- A write tool may have completed even if the answer fails. Check events and stored documents before resending a write request.
 
 ## Google Maps
 

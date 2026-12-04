@@ -23,6 +23,8 @@
 - [Google AI Studio](https://aistudio.google.com/app/apikey)에서 API 키 발급
 - Google Gen AI SDK가 `GEMINI_API_KEY`를 읽는 Gemini Developer API 경로 사용
 - 별도의 ADK 인증 객체·Google Cloud 서비스 계정 인증 불필요
+- Gemini HTTP 503은 개별 모델 요청을 최대 3회 시도. 도구나 전체 대화 턴을 재실행하지 않으며, 지속적인 오류는 반환됨
+- 답변이 실패해도 앞서 실행한 저장 도구는 완료됐을 수 있으므로 재전송 전 이벤트와 문서 확인
 
 ## Google Maps
 

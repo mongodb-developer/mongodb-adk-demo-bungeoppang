@@ -76,7 +76,7 @@ The decoded contents of `sessions.state`:
 
 - **Storage:** `working_context` within the serialized `sessions.state`.
 - **Schema:** application-defined keys for location and filling.
-- **Writing:** `remember_context` updates state; SessionService persists it.
+- **Writing:** `remember_context` or explicitly supplied constraints in a successful `find_nearby_stalls` call update state; SessionService persists it.
 - **Reading:** agent instructions and tools access the restored state.
 - **Scope:** the current session. Constraints survive restoration of that session but are not automatically copied to a new one.
 

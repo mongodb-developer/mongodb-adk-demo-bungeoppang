@@ -324,7 +324,12 @@ def find_nearby_stalls(
     session's working context. Do not ask users for coordinates or invent them.
     Explicit coordinates use latitude, longitude input order.
     Search radius is in meters and must be between 1 and 50,000.
+    A successful search saves explicitly supplied constraints for the session.
     """
+    explicit_location = location_description
+    explicit_filling = filling
+    explicit_latitude = latitude
+    explicit_longitude = longitude
     context = tool_context.state.get("working_context", {})
     if location_description is None:
         latitude = latitude if latitude is not None else context.get("latitude")
@@ -398,4 +403,20 @@ def find_nearby_stalls(
                 "Distances are from the region/address reference point, not user GPS."
             )
         results.append(_iso_dates(row))
+
+    coordinates_supplied = (
+        explicit_latitude is not None and explicit_longitude is not None
+    )
+    if explicit_location is not None or explicit_filling is not None or coordinates_supplied:
+        if coordinates_supplied and explicit_location is None:
+            updated_context = dict(tool_context.state.get("working_context", {}))
+            updated_context.pop("location_description", None)
+            tool_context.state["working_context"] = updated_context
+        remember_context(
+            tool_context,
+            location_description=explicit_location,
+            filling=explicit_filling,
+            latitude=explicit_latitude if coordinates_supplied else None,
+            longitude=explicit_longitude if coordinates_supplied else None,
+        )
     return results

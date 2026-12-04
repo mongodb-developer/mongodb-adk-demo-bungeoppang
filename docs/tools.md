@@ -34,6 +34,7 @@ Both stall-writing tools follow the same [location lookup and update rules](memo
 | `find_nearby_stalls` | `stalls` | Accepts a region/address or coordinates, an optional filling, and a radius (default 1,500 m, maximum 50 km); returns up to five stalls, nearest first | "Find red bean bungeoppang within 1 km of 연남동." |
 
 - If location or filling is omitted from a nearby search, the tool uses the current session's working context.
+- A successful nearby search updates working context with explicitly supplied location and filling; a failed search leaves it unchanged.
 - Region/address input is resolved to a reference point through Google Maps.
 - Search reference-point coordinates are not automatically saved in state; they are separate from stored stall locations.
 

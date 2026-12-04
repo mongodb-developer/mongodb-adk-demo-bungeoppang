@@ -76,7 +76,7 @@
 
 - 저장 대상: `sessions.state.working_context`
 - 스키마 정의: 애플리케이션의 위치·속재료 키
-- 저장: `remember_context`가 state 변경, SessionService가 영속화
+- 저장: `remember_context` 또는 성공한 `find_nearby_stalls`의 명시적 검색 조건이 state 변경, SessionService가 영속화
 - 읽기: 복원된 state를 에이전트 지시문과 도구에서 참조
 - 범위: 현재 세션. 같은 세션 복원 시 유지, 새 세션으로 자동 복사 없음
 

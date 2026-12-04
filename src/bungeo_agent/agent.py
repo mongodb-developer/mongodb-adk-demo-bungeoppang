@@ -5,7 +5,9 @@ from typing import Any
 from google.adk.agents import Agent
 from google.adk.agents.readonly_context import ReadonlyContext
 from google.adk.integrations.mongodb import MongoDbToolSettings, MongoDbToolset
+from google.adk.models import Gemini
 from google.adk.tools import ToolContext
+from google.genai import types
 from pymongo import MongoClient
 
 from bungeo_agent.themes import get_theme
@@ -49,7 +51,9 @@ visits and preferences. Respond in {theme.response_language}.
 - Stall knowledge (`stalls`): seed descriptions and recent user observations.
 
 # When to write memory
-Use `remember_context` for temporary constraints in the current conversation.
+Use `remember_context` to save temporary constraints without a nearby search.
+Successful `find_nearby_stalls` calls also save explicitly supplied search
+constraints as the current session's working context.
 
 Call `record_visit` only when the user clearly reports a completed visit.
 Ask for missing filling or numeric rating rather than inventing them.
@@ -101,9 +105,9 @@ Texture values: `crispy`, `soft`, `moist`, or `chewy`.
 {bite_order_rule}
 
 # Location rules
-When the user gives a search region or address, save the description with
-`remember_context`, then call `find_nearby_stalls` with `location_description`.
-The tool resolves a reference point through Google Maps.
+When the user gives a search region or address, call `find_nearby_stalls` with
+`location_description`. The tool resolves a reference point through Google Maps
+and saves explicitly supplied location and filling constraints for the session.
 
 For `record_visit` and `record_stall`, pass the user's detailed address or
 descriptive stall location in `location_description` when available. Keep
@@ -217,7 +221,15 @@ def build_agent(
         ),
     )
     return Agent(
-        model=os.getenv("GEMINI_MODEL") or "gemini-3.5-flash-lite",
+        model=Gemini(
+            model=os.getenv("GEMINI_MODEL") or "gemini-3.5-flash-lite",
+            retry_options=types.HttpRetryOptions(
+                attempts=3,
+                initial_delay=1,
+                max_delay=4,
+                http_status_codes=[503],
+            ),
+        ),
         name="boongeo_agent",
         description=f"Remembers {theme.food_name} visits and preferences.",
         instruction=_instruction,

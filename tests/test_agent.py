@@ -1,11 +1,16 @@
 import asyncio
 import json
 from types import SimpleNamespace
-from unittest.mock import Mock
+from unittest.mock import AsyncMock, Mock
 
 import pytest
+from google.adk.agents import Agent
 from google.adk.integrations.mongodb import MongoDbToolset
+from google.adk.models import Gemini
+from google.adk.runners import InMemoryRunner
 from google.adk.tools import ToolContext
+from google.genai import errors, types
+from google.genai._api_client import HttpRequest, HttpResponse
 from pymongo import MongoClient
 
 from bungeo_agent.agent import _instruction, _restrict_search_tool, build_agent
@@ -161,6 +166,107 @@ def test_agent_registers_domain_tools_without_generic_recall() -> None:
     assert record_stall in agent.tools
     assert all(getattr(tool, "name", None) != "load_memory" for tool in agent.tools)
     assert agent.before_tool_callback is _restrict_search_tool
+
+
+@pytest.mark.parametrize("failures", [1, 3])
+def test_gemini_retries_503_at_http_request_boundary(monkeypatch, failures: int) -> None:
+    monkeypatch.setenv("GEMINI_API_KEY", "test-key")
+    client = MongoClient("mongodb://localhost", connect=False)
+    try:
+        model = build_agent(client, "bungeo_demo").model
+        assert isinstance(model, Gemini)
+        assert model.retry_options is not None
+        model.retry_options.initial_delay = 0.001
+        model.retry_options.max_delay = 0.001
+        model.retry_options.jitter = 0.001
+        api = model.api_client._api_client
+        response = HttpResponse(headers={}, response_stream="{}")
+        request = HttpRequest(headers={}, url="https://example.invalid", method="POST", data={})
+        unavailable = errors.ServerError(503, {"error": {"message": "unavailable"}})
+        send = AsyncMock(side_effect=[unavailable] * failures + [response])
+        monkeypatch.setattr(api, "_async_request_once", send)
+
+        if failures == 3:
+            with pytest.raises(errors.ServerError):
+                asyncio.run(api._async_request(request))
+        else:
+            assert asyncio.run(api._async_request(request)) is response
+        assert send.await_count == failures + (failures < 3)
+    finally:
+        client.close()
+
+
+def test_gemini_does_not_retry_non_503_api_errors(monkeypatch) -> None:
+    monkeypatch.setenv("GEMINI_API_KEY", "test-key")
+    client = MongoClient("mongodb://localhost", connect=False)
+    try:
+        model = build_agent(client, "bungeo_demo").model
+        assert isinstance(model, Gemini)
+        api = model.api_client._api_client
+        send = AsyncMock(side_effect=errors.ClientError(400, {"error": {"message": "bad request"}}))
+        monkeypatch.setattr(api, "_async_request_once", send)
+        request = HttpRequest(headers={}, url="https://example.invalid", method="POST", data={})
+
+        with pytest.raises(errors.ClientError):
+            asyncio.run(api._async_request(request))
+        assert send.await_count == 1
+    finally:
+        client.close()
+
+
+def test_gemini_retry_after_write_does_not_repeat_tool(monkeypatch) -> None:
+    monkeypatch.setenv("GEMINI_API_KEY", "test-key")
+    client = MongoClient("mongodb://localhost", connect=False)
+    writes = []
+
+    def save_visit() -> str:
+        """Save a visit."""
+        writes.append("visit")
+        return "saved"
+
+    async def run() -> None:
+        model = build_agent(client, "bungeo_demo").model
+        assert isinstance(model, Gemini)
+        assert model.retry_options is not None
+        model.retry_options.initial_delay = 0.001
+        model.retry_options.max_delay = 0.001
+        model.retry_options.jitter = 0.001
+        api = model.api_client._api_client
+
+        def response(part: dict) -> HttpResponse:
+            data = {"candidates": [{
+                "content": {"role": "model", "parts": [part]}, "finishReason": "STOP"
+            }]}
+            return HttpResponse(headers={}, response_stream=[json.dumps(data)])
+
+        send = AsyncMock(side_effect=[
+            response({"functionCall": {"name": "save_visit", "args": {}}}),
+            errors.ServerError(503, {"error": {"message": "unavailable"}}),
+            response({"text": "Saved."}),
+        ])
+        monkeypatch.setattr(api, "_async_request_once", send)
+        runner = InMemoryRunner(agent=Agent(name="test_agent", model=model, tools=[save_visit]))
+        try:
+            session = await runner.session_service.create_session(
+                app_name=runner.app_name, user_id="test-user"
+            )
+            events = [
+                event async for event in runner.run_async(
+                    user_id="test-user",
+                    session_id=session.id,
+                    new_message=types.Content(role="user", parts=[types.Part(text="Save")]),
+                )
+            ]
+            assert events[-1].content.parts[0].text == "Saved."
+            assert writes == ["visit"]
+            assert send.await_count == 3
+        finally:
+            await runner.close()
+
+    try:
+        asyncio.run(run())
+    finally:
+        client.close()
 
 
 def test_search_policy_applies_to_registered_toolset_names() -> None:

@@ -83,7 +83,7 @@ Start session A:
 
 > I'm at National Taiwan University Liberal Arts Teaching Hall, Taipei, Taiwan. I'd like custard wheel cakes today. Remember this location and filling for this conversation, and find stalls within 1.5 km.
 
-- **Tools:** `remember_context`, then `find_nearby_stalls`.
+- **Tool:** `find_nearby_stalls`; the model may also call `remember_context` first.
 - **State:** `working_context` contains the location and `filling: "custard"`.
 - **Results:** three custard stalls; the hall stall is nearest.
 - **Unchanged:** the saved red bean preference. Today's constraint is not a lasting preference.
@@ -102,7 +102,7 @@ Then read it back:
 
 > Keep the same hall as the reference point, but look for taro instead of custard within 1.5 km. Remember that change for this conversation.
 
-- **Tools:** `remember_context`, then `find_nearby_stalls`.
+- **Tool:** `find_nearby_stalls`; the model may also call `remember_context` first.
 - **Results:** the seeded taro stall and the newly reported evening stall.
 - **State:** filling becomes `taro`; the hall location remains.
 

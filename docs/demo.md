@@ -91,7 +91,7 @@ Incheon prompt:
 
 > I'm at 인천 연수구 센트럴로 123 송도컨벤시아. I'd like custard bungeoppang today. Remember this location and filling for this conversation, and find stalls within 1.5 km.
 
-- **Tools:** `remember_context` → `find_nearby_stalls`.
+- **Tool:** `find_nearby_stalls`; the model may also call `remember_context` first.
 - **State:** `working_context` contains the location description and `filling: "custard"`.
 - **Database:** decode the JSON in `sessions.state`; inspect tool calls and responses in `events`.
 - **Results:** three custard stalls, including the venue stall; the outside-radius red bean stall is excluded.
@@ -115,7 +115,7 @@ Follow-up:
 
 > Using the same venue as the reference point, find pizza bungeoppang stalls within 1.5 km. Search for pizza instead of custard.
 
-- **Tools:** `remember_context` → `find_nearby_stalls`.
+- **Tool:** `find_nearby_stalls`; the model may also call `remember_context` first.
 - **Results:** three pizza stalls, including the new one.
 - **State:** location unchanged; filling changed to `pizza`.
 
@@ -134,6 +134,7 @@ Incheon prompt:
 - **Link:** the visit's `stall_id` matches the `_id` registered in step 2.
 - **`stalls`:** the report remains, a note with `visit_id` is added, and `search_text` is updated.
 - **Unchanged:** six stalls; pizza is not automatically added to preferences.
+- **If the answer fails:** check `events` and `visits` first. If the visit was saved, do not resend the same visit report.
 
 ## 4. Save a confirmed preference
 

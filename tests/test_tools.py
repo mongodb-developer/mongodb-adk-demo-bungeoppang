@@ -538,6 +538,77 @@ def test_find_nearby_stalls_geocodes_region_without_persisting_google_coordinate
     assert "longitude" not in context.state["working_context"]
 
 
+def test_nearby_search_saves_explicit_filling_without_remember_call(monkeypatch) -> None:
+    stalls = MagicMock()
+    monkeypatch.setattr(tools, "get_database", lambda: FakeDatabase(stalls=stalls))
+    monkeypatch.setattr(tools, "geocode_location", lambda _: (37.5, 127.03))
+    context = _tool_context()
+    context.state = {
+        "working_context": {
+            "location_description": "서울특별시 강남구 테헤란로7길 22",
+            "filling": "custard",
+        }
+    }
+
+    tools.find_nearby_stalls(context, filling="pizza")
+
+    assert stalls.aggregate.call_args.args[0][0]["$geoNear"]["query"][
+        "offerings.filling"
+    ] == "pizza"
+    assert context.state["working_context"] == {
+        "location_description": "서울특별시 강남구 테헤란로7길 22",
+        "filling": "pizza",
+    }
+
+
+def test_nearby_search_does_not_save_constraints_on_failure(monkeypatch) -> None:
+    stalls = MagicMock()
+    stalls.aggregate.side_effect = RuntimeError("database unavailable")
+    monkeypatch.setattr(tools, "get_database", lambda: FakeDatabase(stalls=stalls))
+    monkeypatch.setattr(tools, "geocode_location", lambda _: (37.5, 127.03))
+    context = _tool_context()
+    context.state = {"working_context": {"location_description": "서울", "filling": "custard"}}
+
+    with pytest.raises(RuntimeError, match="database unavailable"):
+        tools.find_nearby_stalls(context, location_description="강남", filling="pizza")
+
+    assert context.state["working_context"] == {
+        "location_description": "서울", "filling": "custard"
+    }
+
+
+def test_nearby_search_updates_explicit_location_and_clears_old_coordinates(
+    monkeypatch,
+) -> None:
+    monkeypatch.setattr(tools, "get_database", lambda: FakeDatabase(stalls=MagicMock()))
+    monkeypatch.setattr(tools, "geocode_location", lambda _: (37.5, 127.03))
+    context = _tool_context()
+    context.state = {
+        "working_context": {
+            "location_description": "연남동", "latitude": 37.56,
+            "longitude": 126.92, "filling": "custard",
+        }
+    }
+
+    tools.find_nearby_stalls(context, location_description="강남")
+
+    assert context.state["working_context"] == {
+        "location_description": "강남", "filling": "custard"
+    }
+
+
+def test_nearby_search_explicit_coordinates_replace_old_location(monkeypatch) -> None:
+    monkeypatch.setattr(tools, "get_database", lambda: FakeDatabase(stalls=MagicMock()))
+    context = _tool_context()
+    context.state = {"working_context": {"location_description": "연남동", "filling": "custard"}}
+
+    tools.find_nearby_stalls(context, latitude=37.5, longitude=127.03)
+
+    assert context.state["working_context"] == {
+        "latitude": 37.5, "longitude": 127.03, "filling": "custard"
+    }
+
+
 def test_nearby_stalls_keeps_stall_reference_note_when_query_is_geocoded(
     monkeypatch,
 ) -> None:

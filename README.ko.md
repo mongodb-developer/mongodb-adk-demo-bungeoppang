@@ -59,8 +59,8 @@ uv run pytest
 ## 문서
 
 - [환경 설정](docs/ko/setup.md): Google·Atlas 설정, 데이터 취급 주의사항
-- [메모리 유형](docs/ko/memory.md): 컬렉션·예시 문서·저장 및 복원
-- [도구 일람](docs/ko/tools.md): 입력·대상 컬렉션·검색 방식
+- [메모리 구성](docs/ko/memory.md): 서비스와 도구의 역할, 기억 유형과 저장 문서
+- [도구 상세](docs/ko/tools.md): 도구별 입력·대상 컬렉션·검색 방식
 - [데모 흐름](docs/ko/demo.md): 서울·인천 시드, 채팅 대사, DB 확인 항목
 - [개발 안내](docs/ko/development.md): 소스 구조·실행 경로·테스트
 

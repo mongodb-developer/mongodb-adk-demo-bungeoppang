@@ -59,7 +59,7 @@ ADK Web is the main UI. An optional [Streamlit session-restoration shell](docs/d
 ## Documentation
 
 - [Setup](docs/setup.md): Google/Atlas configuration and data handling
-- [Memory model](docs/memory.md): collections, example documents, and persistence
+- [Memory architecture](docs/memory.md): service and tool responsibilities, memory types, and stored documents
 - [Tools](docs/tools.md): inputs, target collections, and search behavior
 - [Demo](docs/demo.md): Seoul/Incheon seeds, chat prompts, and database checks
 - [Development](docs/development.md): source layout, entrypoints, and tests

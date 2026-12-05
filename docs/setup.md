@@ -68,13 +68,14 @@ ADK's SessionService manages the session and event indexes.
 - Use a dedicated demo database and fictional data.
 - Session events may contain user prompts and tool results. Do not enter personal information or private addresses.
 - Geocoding requests contain only the location description, not the full conversation or visit/preference documents.
+- Atlas Automated Embedding sends stall `search_text` and search queries to the embedding service. Visit notes can be included in the stall search text; do not enter personal information.
 - Resolved coordinates, the input description, and attribution are saved in stall documents and may also appear in session events through tool results.
 - Attribute location lookups to Google Maps. Distinguish distances from regional reference points from the user's GPS position or a verified stall location.
 - Before storing or using coordinates beyond this demo, review the [Geocoding API policies](https://developers.google.com/maps/documentation/geocoding/policies) and applicable storage terms.
 
 ## Integration version
 
-`google-adk[mongodb]` is pinned to `2.15.0`. Its MongoDB integration is experimental in this version, and Atlas Automated Embedding is a Preview feature. Before presenting, recheck session restoration, search visibility, and API access in the actual project.
+`google-adk[mongodb]` is pinned to `2.15.0`. Its MongoDB integration is experimental in this version. Before presenting, recheck session restoration, search visibility, and API access in the actual project.
 
 - [ADK MongoDB integration README](https://github.com/google/adk-python/blob/v2.15.0/src/google/adk/integrations/mongodb/README.md)
 - [MongoDB Google ADK getting-started guide](https://www.mongodb.com/docs/atlas/ai-integrations/google-adk/get-started/)

@@ -1,6 +1,6 @@
 # Demo walkthrough
 
-[한국어](ko/demo-seoul.md) · [Setup](setup.md) · [Memory model](memory.md) · [Tool reference](tools.md)
+[한국어: 서울](ko/demo-seoul.md) · [한국어: 인천](ko/demo-incheon.md) · [Setup](setup.md) · [Memory model](memory.md) · [Tool reference](tools.md)
 
 This page covers the default bungeoppang theme. For the English-language hongdoubing presentation at NTU, use the [Taiwan walkthrough](demo-taiwan.md).
 
@@ -10,7 +10,7 @@ The scenario follows someone looking for bungeoppang after the event: set curren
 - **Data:** all stalls, visits, and queue times are fictional. Coordinates are public-landmark reference points, not verified businesses or live operating locations.
 - **Evidence:** inspect tool responses and stored documents, not just the model's answer.
 
-The English prompts below are translations of the [Korean rehearsal script](ko/demo-seoul.md), which was used for the live rehearsal. Retain the Korean stall names, neighborhoods, and addresses exactly: stall identity depends on name and neighborhood. Rehearse translated prompts with your selected model before presenting.
+The English prompts below are translations of the Korean walkthroughs for [Seoul](ko/demo-seoul.md) and [Incheon](ko/demo-incheon.md). Retain the Korean stall names, neighborhoods, and addresses exactly: stall identity depends on name and neighborhood. Rehearse translated prompts with your selected model before presenting.
 
 The seed data and the agent's filling-name guidance remain Korean-oriented; translating the documentation does not localize the application.
 
@@ -20,12 +20,12 @@ The seed data and the agent's filling-name guidance remain Korean-oriented; tran
 |---|---|---|
 | Venue | Korea Science and Technology Center | Songdo Convensia |
 | Address | 서울 강남구 테헤란로7길 22 | 인천광역시 연수구 송도동 센트럴로 123 |
-| Location description for queries | 서울특별시 강남구 테헤란로7길 22 | 인천 연수구 센트럴로 123 송도컨벤시아 |
+| Location description for queries | 서울특별시 강남구 테헤란로7길 22 | 송도컨벤시아 |
 | Seed selection | `--venue seoul` | `--venue incheon` |
 | Stall neighborhood | 서울 강남구 역삼동 | 인천 연수구 송도동 |
 | Stall to register during the demo | 과학기술회관 정문 옆 피자붕어빵 | 송도컨벤시아 정문 옆 피자붕어빵 |
 
-For Seoul lookups, use the street address without the building name. Some queries with the building name produced partial matches in Google Maps.
+For Seoul lookups, use the street address without the building name. For Incheon, use `송도컨벤시아`. Combining the street address and building name produced partial matches in Google Maps.
 
 ### Stall placement
 
@@ -89,7 +89,7 @@ Start session A. Seoul prompt:
 
 Incheon prompt:
 
-> I'm at 인천 연수구 센트럴로 123 송도컨벤시아. I'd like custard bungeoppang today. Remember this location and filling for this conversation, and find stalls within 1.5 km.
+> I'm at 송도컨벤시아. I'd like custard bungeoppang today. Remember this location and filling for this conversation, and find stalls within 1.5 km.
 
 - **Tool:** `find_nearby_stalls`; the model may also call `remember_context` first.
 - **State:** `working_context` contains the location description and `filling: "custard"`.
@@ -112,7 +112,7 @@ Seoul prompt:
 
 Incheon prompt:
 
-> I heard there's a stall called ‘송도컨벤시아 정문 옆 피자붕어빵’ in 인천 연수구 송도동. Its location is 인천 연수구 센트럴로 123 송도컨벤시아. Apparently it sells pizza bungeoppang, and I'd like to try it. Save this stall information.
+> I heard there's a stall called ‘송도컨벤시아 정문 옆 피자붕어빵’ in 인천 연수구 송도동. Its location is 송도컨벤시아. Apparently it sells pizza bungeoppang, and I'd like to try it. Save this stall information.
 
 - **Tool:** `record_stall`.
 - **Database:** a new `stalls` document with `pizza`, coordinates, location attribution, and `observations.source_type: "report"`.

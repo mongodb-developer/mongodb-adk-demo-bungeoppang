@@ -25,12 +25,14 @@
 
 ## 빠른 시작
 
+프로젝트 루트에서 실행합니다. `.env`가 이미 있다면 복사 명령은 건너뛰세요.
+
 ```bash
 uv sync --extra dev
 cp .env.example .env
 ```
 
-`.env`에 `GEMINI_API_KEY`, `MONGODB_URI`, `GOOGLE_MAPS_API_KEY` 설정 후 서울 시드 입력:
+`.env`에 `GEMINI_API_KEY`, `MONGODB_URI`, `GOOGLE_MAPS_API_KEY`와 새 데모 전용 `MONGODB_DATABASE`를 설정한 후 서울 시드 입력:
 
 ```bash
 uv run python -m bungeo_agent.seed_data --venue seoul
@@ -60,10 +62,12 @@ uv run pytest
 
 ## 문서
 
-- [환경 설정](docs/ko/setup.md): Google·Atlas 설정, 데이터 취급 주의사항
+- [환경 설정](docs/ko/setup.md): 키 발급, 공통 준비와 직접 설정
+- [에이전트 설정 지시](docs/ko/setup-agent.md): 코딩 에이전트로 서울 실습 환경 준비
 - [메모리 구성](docs/ko/memory.md): 서비스와 도구의 역할, 기억 유형과 저장 문서
 - [도구 상세](docs/ko/tools.md): 도구별 입력·대상 컬렉션·검색 방식
-- [서울 실습 안내서](docs/ko/demo-seoul.md): 사전 준비, 실습 대사와 DB 확인 항목. 인천 시나리오 포함
+- [서울 실습 안내서](docs/ko/demo-seoul.md): 사전 준비, 실습 대사와 DB 확인 항목
+- [인천 데모](docs/ko/demo-incheon.md): 인천 시드와 시연 흐름
 - [개발 안내](docs/ko/development.md): 소스 구조·실행 경로·테스트
 
-행사 전환은 같은 DB·인덱스를 재사용하는 [초기화 절차](docs/ko/demo-seoul.md#초기화와-행사-전환) 참고. `--reset`은 세션·이벤트를 포함한 데모 데이터 삭제 옵션.
+행사 전환은 같은 DB·인덱스를 재사용하는 [초기화 절차](docs/ko/setup.md#데모-초기화와-행사-전환) 참고. `--reset`은 세션·이벤트를 포함한 데모 데이터 삭제 옵션.

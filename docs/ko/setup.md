@@ -1,6 +1,6 @@
 # 환경 설정
 
-[English](../setup.md) · [빠른 시작](../../README.ko.md#빠른-시작) · [데모 흐름](demo.md)
+[English](../setup.md) · [빠른 시작](../../README.ko.md#빠른-시작) · [서울 실습](demo-seoul.md)
 
 ## 로컬 환경
 
@@ -41,6 +41,7 @@
 
 - `$rankFusion`을 지원하는 MongoDB 8.0 이상
 - Atlas Search·Vector Search 및 Voyage AI Automated Embedding 지원 프로젝트
+- Automated Embedding을 사용하는 M10 이상 전용 클러스터는 스토리지 자동 확장 활성화 필요
 - DB 사용자의 데모 DB 읽기·쓰기 및 인덱스 생성 권한
 - Atlas 네트워크 액세스 목록에 실행 환경의 IP 허용
 - 방문·가게의 동시 저장에 MongoDB 트랜잭션 사용
@@ -60,7 +61,7 @@ Atlas의 `autoEmbed`가 문서와 질의를 `voyage-4`로 임베딩. 애플리�
 
 - 시드 명령의 기존 검색 인덱스 이름·정의 확인, 호환되지 않는 정의 발견 시 오류 반환
 - Search 인덱스와 임베딩의 비동기 생성·갱신. READY 상태뿐 아니라 실제 문서 검색 반영 확인 필요
-- 행사 전환 시 인덱스 재생성 대신 같은 DB·인덱스 재사용. [초기화 절차](demo.md#초기화와-행사-전환) 참고
+- 행사 전환 시 인덱스 재생성 대신 같은 DB·인덱스 재사용. [초기화 절차](demo-seoul.md#초기화와-행사-전환) 참고
 
 ## 데이터 취급
 

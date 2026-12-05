@@ -1,6 +1,6 @@
 # 도구 상세
 
-[English](../tools.md) · [메모리 구성](memory.md) · [데모 흐름](demo.md)
+[English](../tools.md) · [메모리 구성](memory.md) · [서울 실습](demo-seoul.md)
 
 에이전트에 등록된 도구의 입력, 저장 대상, 검색 방식을 정리합니다. 전체 구성과 문서 예시는 [메모리 구성](memory.md)을 참고하세요.
 

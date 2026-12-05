@@ -74,7 +74,7 @@ uv run python -m bungeo_agent.runner --help
 uv run python -m bungeo_agent.seed_data --help
 ```
 
-단위 테스트는 외부 API·DB를 대체하는 방식. 실제 Gemini·Google Maps·Atlas의 응답은 [데모 흐름](demo.md)의 채팅과 컬렉션 조회로 별도 검증.
+단위 테스트는 외부 API·DB를 대체하는 방식. 실제 Gemini·Google Maps·Atlas의 응답은 [서울 실습](demo-seoul.md)의 채팅과 컬렉션 조회로 별도 검증.
 
 ## 참고
 

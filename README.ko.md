@@ -10,6 +10,8 @@
 
 시드의 가게·방문·대기 시간은 모두 가상 데이터입니다.
 
+**GDG DevFest Seoul 참가자:** [실습 안내서](docs/ko/demo-seoul.md)에서 준비부터 실습까지 순서대로 따라가세요.
+
 **대만 발표용 변형:** 같은 메모리 구현에 타이베이 시드와 발표 대본을 적용한 [영어 홍도우빙 데모](docs/demo-taiwan.md).
 
 ## 준비물
@@ -61,7 +63,7 @@ uv run pytest
 - [환경 설정](docs/ko/setup.md): Google·Atlas 설정, 데이터 취급 주의사항
 - [메모리 구성](docs/ko/memory.md): 서비스와 도구의 역할, 기억 유형과 저장 문서
 - [도구 상세](docs/ko/tools.md): 도구별 입력·대상 컬렉션·검색 방식
-- [데모 흐름](docs/ko/demo.md): 서울·인천 시드, 채팅 대사, DB 확인 항목
+- [서울 실습 안내서](docs/ko/demo-seoul.md): 사전 준비, 실습 대사와 DB 확인 항목. 인천 시나리오 포함
 - [개발 안내](docs/ko/development.md): 소스 구조·실행 경로·테스트
 
-행사 전환은 같은 DB·인덱스를 재사용하는 [초기화 절차](docs/ko/demo.md#초기화와-행사-전환) 참고. `--reset`은 세션·이벤트를 포함한 데모 데이터 삭제 옵션.
+행사 전환은 같은 DB·인덱스를 재사용하는 [초기화 절차](docs/ko/demo-seoul.md#초기화와-행사-전환) 참고. `--reset`은 세션·이벤트를 포함한 데모 데이터 삭제 옵션.

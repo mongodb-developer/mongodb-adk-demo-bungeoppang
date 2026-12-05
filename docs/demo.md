@@ -1,6 +1,6 @@
 # Demo walkthrough
 
-[한국어](ko/demo.md) · [Setup](setup.md) · [Memory model](memory.md) · [Tool reference](tools.md)
+[한국어](ko/demo-seoul.md) · [Setup](setup.md) · [Memory model](memory.md) · [Tool reference](tools.md)
 
 This page covers the default bungeoppang theme. For the English-language hongdoubing presentation at NTU, use the [Taiwan walkthrough](demo-taiwan.md).
 
@@ -10,7 +10,7 @@ The scenario follows someone looking for bungeoppang after the event: set curren
 - **Data:** all stalls, visits, and queue times are fictional. Coordinates are public-landmark reference points, not verified businesses or live operating locations.
 - **Evidence:** inspect tool responses and stored documents, not just the model's answer.
 
-The English prompts below are translations of the [Korean rehearsal script](ko/demo.md), which was used for the live rehearsal. Retain the Korean stall names, neighborhoods, and addresses exactly: stall identity depends on name and neighborhood. Rehearse translated prompts with your selected model before presenting.
+The English prompts below are translations of the [Korean rehearsal script](ko/demo-seoul.md), which was used for the live rehearsal. Retain the Korean stall names, neighborhoods, and addresses exactly: stall identity depends on name and neighborhood. Rehearse translated prompts with your selected model before presenting.
 
 The seed data and the agent's filling-name guidance remain Korean-oriented; translating the documentation does not localize the application.
 
@@ -96,6 +96,13 @@ Incheon prompt:
 - **Database:** decode the JSON in `sessions.state`; inspect tool calls and responses in `events`.
 - **Results:** three custard stalls, including the venue stall; the outside-radius red bean stall is excluded.
 - **Unchanged:** the saved red bean preference in `profiles`. Today's search constraints are separate from lasting preferences.
+
+Then ask:
+
+> Using the same venue as the reference point, find pizza bungeoppang stalls instead of custard.
+
+- **State:** the location remains unchanged and the filling changes to `pizza`.
+- **`profiles`:** the saved red bean preference remains unchanged.
 
 ## 2. Save and retrieve a stall report
 

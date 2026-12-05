@@ -41,6 +41,7 @@ The default theme requests Korean results with a Korea region bias. The [Taiwan 
 
 - MongoDB 8.0 or later, with support for `$rankFusion`.
 - A project that supports Atlas Search, Vector Search, and Voyage AI Automated Embedding.
+- Storage auto-scaling enabled on M10+ dedicated clusters using Automated Embedding.
 - A database user with read/write access to the demo database and permission to create indexes.
 - The runtime environment's IP address allowed in the Atlas network access list.
 - Transaction support for saving a visit and updating its stall together.

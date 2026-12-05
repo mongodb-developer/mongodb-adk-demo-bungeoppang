@@ -1,6 +1,6 @@
 # 에이전트의 메모리 구성
 
-[English](../memory.md) · [도구 상세](tools.md) · [데모 흐름](demo.md)
+[English](../memory.md) · [도구 상세](tools.md) · [서울 실습](demo-seoul.md)
 
 이 문서는 붕어빵 에이전트가 대화와 데이터를 어떻게 저장하고 다시 사용하는지 설명합니다. 도구별 입력과 제약은 [도구 상세](tools.md)에서 확인할 수 있습니다.
 

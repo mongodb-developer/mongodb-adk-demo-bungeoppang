@@ -10,7 +10,7 @@
 
 시드의 가게·방문·대기 시간은 모두 가상 데이터입니다.
 
-**GDG DevFest Seoul 참가자:** [실습 안내서](docs/ko/demo-seoul.md)에서 준비부터 실습까지 순서대로 따라가세요.
+**GDG DevFest 참가자:** [서울 실습 안내서](docs/ko/demo-seoul.md) 또는 [인천 실습 안내서](docs/ko/demo-incheon.md)에서 준비부터 실습까지 순서대로 따라가세요.
 
 **대만 발표용 변형:** 같은 메모리 구현에 타이베이 시드와 발표 대본을 적용한 [영어 홍도우빙 데모](docs/demo-taiwan.md).
 
@@ -21,7 +21,7 @@
 - Search·Vector Search·Voyage AI 자동 임베딩을 지원하는 MongoDB Atlas 8.0 이상
 - 결제 계정과 Geocoding API가 활성화된 Google Maps API 키
 
-키 발급·권한·인덱스·과금 안내는 [환경 설정](docs/ko/setup.md) 참고.
+키 발급과 설정 방법은 [환경 설정](docs/ko/setup.md) 참고.
 
 ## 빠른 시작
 
@@ -32,7 +32,7 @@ uv sync --extra dev
 cp .env.example .env
 ```
 
-`.env`에 `GEMINI_API_KEY`, `MONGODB_URI`, `GOOGLE_MAPS_API_KEY`와 새 데모 전용 `MONGODB_DATABASE`를 설정한 후 서울 시드 입력:
+`.env`에 `GEMINI_API_KEY`, `MONGODB_URI`, `GOOGLE_MAPS_API_KEY`와 `MONGODB_DATABASE`를 설정한 후 서울 시드 입력:
 
 ```bash
 uv run python -m bungeo_agent.seed_data --venue seoul
@@ -67,7 +67,7 @@ uv run pytest
 - [메모리 구성](docs/ko/memory.md): 서비스와 도구의 역할, 기억 유형과 저장 문서
 - [도구 상세](docs/ko/tools.md): 도구별 입력·대상 컬렉션·검색 방식
 - [서울 실습 안내서](docs/ko/demo-seoul.md): 사전 준비, 실습 대사와 DB 확인 항목
-- [인천 데모](docs/ko/demo-incheon.md): 인천 시드와 시연 흐름
+- [인천 실습 안내서](docs/ko/demo-incheon.md): 사전 준비, 실습 대사와 DB 확인 항목
 - [개발 안내](docs/ko/development.md): 소스 구조·실행 경로·테스트
 
-행사 전환은 같은 DB·인덱스를 재사용하는 [초기화 절차](docs/ko/setup.md#데모-초기화와-행사-전환) 참고. `--reset`은 세션·이벤트를 포함한 데모 데이터 삭제 옵션.
+재실습하려면 [초기화 절차](docs/ko/setup.md#데모-초기화) 참고. `--reset`은 세션·이벤트를 포함한 대상 컬렉션의 모든 문서를 삭제합니다.

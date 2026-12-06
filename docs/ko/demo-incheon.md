@@ -1,4 +1,4 @@
-# GDG DevFest Incheon 붕어빵 에이전트 데모
+# GDG DevFest Incheon 붕어빵 에이전트 실습
 
 [English](../demo.md) · [환경 설정](setup.md) · [메모리 구성](memory.md) · [도구 상세](tools.md)
 
@@ -12,11 +12,11 @@
 
 [공통 준비](setup.md#공통-준비-계정과-환경-변수)에서 저장소와 `.env`를 준비한 뒤 [직접 설정](setup.md#직접-설정)을 따릅니다. 시드 명령은 **인천**을 선택하세요.
 
-새 데모 전용 DB를 사용하세요. 시드 명령은 `--reset` 없이도 기존 시드 방문과 프로필을 덮어쓸 수 있습니다. 기존 데이터를 지우고 재실습하거나 다른 지역에서 전환할 때는 [초기화 절차](#초기화와-행사-전환)를 확인합니다.
+시드 명령은 `--reset` 없이도 같은 ID의 가게·방문·프로필을 갱신할 수 있습니다. 처음부터 다시 실습하려면 [초기화 절차](#데모-초기화)를 확인합니다.
 
 ### 실행과 사전 확인
 
-Atlas에서 `stalls` 5건, `visits` 6건, `profiles` 1건과 `stalls_search_index`·`stalls_vector_index`의 READY 상태를 확인한 뒤 프로젝트 루트에서 실행합니다.
+Atlas에서 시드 가게 5건, 방문 6건, 프로필 1건과 `stalls_search_index`·`stalls_vector_index`의 READY 상태를 확인한 뒤 프로젝트 루트에서 실행합니다.
 
 ```bash
 uv run adk web --session_service_uri=bungeo-mongodb://sessions dev/adk_web
@@ -62,15 +62,15 @@ Events에서 각각 `mongodb_hybrid_search`, `find_nearby_stalls`의 응답에 �
 - 최근 7일 슈크림 방문: 황금잉어빵 한 건, 3일 전
 - 초기 취향: 팥, 바삭한 식감, 꼬리부터 먹기
 
-## 초기화와 행사 전환
+## 데모 초기화
 
-재시연하거나 다른 지역에서 인천으로 전환할 때만 사용합니다. 앱을 종료하고 [삭제·보존 범위](setup.md#데모-초기화와-행사-전환)를 확인한 뒤 실행하세요.
+처음부터 다시 실습할 때만 사용합니다. 앱을 종료하고 [삭제·보존 범위](setup.md#데모-초기화)를 확인한 뒤 실행하세요.
 
 ```bash
 uv run python -m bungeo_agent.seed_data --venue incheon --reset
 ```
 
-**`--reset`은 세션·이벤트를 포함한 데모 문서를 삭제합니다. 데모 전용 DB에서만 실행하세요.** 이후 [실행과 사전 확인](#실행과-사전-확인)을 다시 진행합니다.
+**`--reset`은 세션·이벤트를 포함한 대상 컬렉션의 모든 문서를 삭제합니다. 데모 전용 DB에서만 실행하세요.** 이후 [실행과 사전 확인](#실행과-사전-확인)을 다시 진행합니다.
 
 ## 1. 현재 조건 저장·조회
 

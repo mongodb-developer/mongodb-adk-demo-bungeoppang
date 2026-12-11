@@ -38,11 +38,10 @@ def _instruction(context: ReadonlyContext) -> str:
     current_context = json.dumps(
         working_context or {}, ensure_ascii=False, indent=2
     )
+    offset = f"+{theme.utc_offset_hours:02d}:00"
     time_rule = (
-        "When reporting dates and times, use Korea Standard Time (UTC+09:00). "
-        "Tool timestamps with +09:00 are already in Korea time."
-        if theme.name == "bungeoppang"
-        else ""
+        f"When reporting dates and times, use {theme.time_zone_name} (UTC{offset}). "
+        f"Tool timestamps with {offset} are already in local time."
     )
     return f"""
 # Role

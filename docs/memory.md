@@ -10,12 +10,12 @@ The JSON documents are **illustrative examples** for the default bungeoppang the
 
 | Component | Role | Use in this application |
 |---|---|---|
-| [`MongoDbSessionService`](../src/bungeo_agent/runtime.py#L31) | ADK session persistence service | The runtime stores and restores conversation events and session state |
+| [`MongoDbSessionService`](../src/bungeo_agent/runtime.py) | ADK session persistence service | The runtime stores and restores conversation events and session state |
 | `MongoDbMemoryService` | ADK long-term memory service | Not used |
-| [`MongoDbToolset`](../src/bungeo_agent/agent.py#L210) | ADK's collection of MongoDB search tools | Provides hybrid and vector search for stall descriptions |
+| [`MongoDbToolset`](../src/bungeo_agent/agent.py) | ADK's collection of MongoDB search tools | Provides hybrid and vector search for stall descriptions |
 | [Custom tools](../src/bungeo_agent/tools.py) | Python functions written in the application | Store and retrieve current conversation constraints, visits, preferences, and stall information |
 
-Service and Toolset links point to their construction and configuration in this application, not the library internals. The [tool reference](tools.md) links directly to each custom tool's function definition.
+Service and Toolset links point to their construction and configuration in this application, not the library internals. The [tool reference](tools.md) lists custom tool names and links to their source file.
 
 The application uses long-term memory, but does not implement it through `MongoDbMemoryService`. It manages the application-defined `visits`, `profiles`, and `stalls` collections through custom tools. It also does not use the general conversation-recall tool `load_memory`.
 

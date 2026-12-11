@@ -8,13 +8,13 @@ There are eight custom tools and two search tools provided by ADK's `MongoDbTool
 
 Examples and food-specific preferences use the default bungeoppang theme. The [Taiwan variant](demo-taiwan.md) uses the same tools with English labels, custard/red bean/taro fillings, and no bite-order category.
 
-Visit, report, and preference timestamps are stored in UTC. Custom tool results in the bungeoppang theme return them in Korea time (`+09:00`); previously saved tool results and ADK event timestamps are not changed.
+Visit, report, and preference timestamps are stored in UTC. Custom tool results return them in Korea time (`+09:00`) for bungeoppang and Taiwan time (`+08:00`) for hongdoubing, including timestamps in nearby-stall observations. Previously saved tool results and ADK event timestamps are not changed.
 
 ## Remembering current conversation constraints
 
 | Tool | Storage | Behavior and main inputs | Example prompt |
 |---|---|---|---|
-| [`remember_context`](../src/bungeo_agent/tools.py#L275) | `state` within `sessions` | Records a region, address, filling, or coordinates in `working_context`. SessionService persists the changed state. | "Remember 연남동 and custard for this conversation." |
+| [`remember_context`](../src/bungeo_agent/tools.py) | `state` within `sessions` | Records a region, address, filling, or coordinates in `working_context`. SessionService persists the changed state. | "Remember 연남동 and custard for this conversation." |
 
 A successful `find_nearby_stalls` call also records explicitly supplied location and filling constraints. These are part of session state, not a separate collection.
 
@@ -22,9 +22,9 @@ A successful `find_nearby_stalls` call also records explicitly supplied location
 
 | Tool | Storage | Behavior and main inputs | Example prompt |
 |---|---|---|---|
-| [`record_visit`](../src/bungeo_agent/tools.py#L61) | `visits`, `stalls` | Saves a visit and updates the stall using its name, filling, rating from 1 to 5, and note. A new stall requires a neighborhood; a detailed location is optional. | "I had custard at 연남 붕어빵 in 연남동. Five out of five—the filling went all the way to the tail." |
-| [`record_stall`](../src/bungeo_agent/tools.py#L128) | `stalls` | Saves a report using a name, neighborhood, note, and optional filling and detailed location. Does not create a visit, rating, or preference. | "I heard 인천붕어빵 in 인천 연수구 sells pizza bungeoppang. I'd like to try it." |
-| [`update_preference`](../src/bungeo_agent/tools.py#L223) | `profiles` | Adds, removes, or changes a preference using its category and value. Lists support `add` and `remove`; bite order requires `set`. | "I like custard. Add it to my preferences." |
+| [`record_visit`](../src/bungeo_agent/tools.py) | `visits`, `stalls` | Saves a visit and updates the stall using its name, filling, rating from 1 to 5, and note. A new stall requires a neighborhood; a detailed location is optional. | "I had custard at 연남 붕어빵 in 연남동. Five out of five—the filling went all the way to the tail." |
+| [`record_stall`](../src/bungeo_agent/tools.py) | `stalls` | Saves a report using a name, neighborhood, note, and optional filling and detailed location. Does not create a visit, rating, or preference. | "I heard 인천붕어빵 in 인천 연수구 sells pizza bungeoppang. I'd like to try it." |
+| [`update_preference`](../src/bungeo_agent/tools.py) | `profiles` | Adds, removes, or changes a preference using its category and value. Lists support `add` and `remove`; bite order requires `set`. | "I like custard. Add it to my preferences." |
 
 Both stall-writing tools follow the same [location lookup and update rules](memory.md#location).
 
@@ -34,14 +34,14 @@ Both stall-writing tools follow the same [location lookup and update rules](memo
 
 These tools are implemented in the application.
 
-Custom tool names in the tables link to their function definitions. ADK search tools come from the library, so the links below point to the application's Toolset configuration and search restrictions instead.
+Custom tool names in the tables link to their source file. ADK search tools come from the library, so the links below point to the application's Toolset configuration and search restrictions instead.
 
 | Tool | Collection | Behavior and main inputs | Retrieval method | Example prompt |
 |---|---|---|---|---|
-| [`find_recent_visit`](../src/bungeo_agent/tools.py#L35) | `visits` | Returns up to 10 recent visits. The period defaults to 7 days, with a maximum of 90; filling is optional. | `find` filters by user, period, and filling; `sort` orders by most recent visit | "Where did I have custard bungeoppang in the last seven days?" |
-| [`summarize_visits`](../src/bungeo_agent/tools.py#L179) | `visits` | Returns visit counts, average ratings, and most recent visit times for up to 10 stalls. The period defaults to 120 days, with a maximum of 730. | Aggregation pipeline: `$match` filters by user and period; `$group` aggregates by stall | "Which stall did I visit most in the last three months?" |
-| [`get_user_preferences`](../src/bungeo_agent/tools.py#L211) | `profiles` | Retrieves saved preferences with no user-supplied arguments. | `find_one` performs an exact lookup by user `_id` | "What kind of bungeoppang do I like?" |
-| [`find_nearby_stalls`](../src/bungeo_agent/tools.py#L312) | `stalls` | Finds up to five stalls near a region, address, or coordinates. Filling is optional; radius defaults to 1,500 m, with a maximum of 50 km. | `$geoNear` finds stalls within the radius in distance order, with a filling filter when supplied | "Find red bean bungeoppang within 1 km of 연남동." |
+| [`find_recent_visit`](../src/bungeo_agent/tools.py) | `visits` | Returns up to 10 recent visits. The period defaults to 7 days, with a maximum of 90; filling is optional. | `find` filters by user, period, and filling; `sort` orders by most recent visit | "Where did I have custard bungeoppang in the last seven days?" |
+| [`summarize_visits`](../src/bungeo_agent/tools.py) | `visits` | Returns visit counts, average ratings, and most recent visit times for up to 10 stalls. The period defaults to 120 days, with a maximum of 730. | Aggregation pipeline: `$match` filters by user and period; `$group` aggregates by stall | "Which stall did I visit most in the last three months?" |
+| [`get_user_preferences`](../src/bungeo_agent/tools.py) | `profiles` | Retrieves saved preferences with no user-supplied arguments. | `find_one` performs an exact lookup by user `_id` | "What kind of bungeoppang do I like?" |
+| [`find_nearby_stalls`](../src/bungeo_agent/tools.py) | `stalls` | Finds up to five stalls near a region, address, or coordinates. Filling is optional; radius defaults to 1,500 m, with a maximum of 50 km. | `$geoNear` finds stalls within the radius in distance order, with a filling filter when supplied | "Find red bean bungeoppang within 1 km of 연남동." |
 
 **Location inputs and conversation constraints for `find_nearby_stalls`**
 
@@ -52,7 +52,7 @@ Custom tool names in the tables link to their function definitions. ADK search t
 
 ## Searching stall descriptions
 
-These tools are provided by ADK's `MongoDbToolset`. See the application's [Toolset configuration](../src/bungeo_agent/agent.py#L210) and [search restriction callback](../src/bungeo_agent/agent.py#L160).
+These tools are provided by ADK's `MongoDbToolset`. See the application's [Toolset configuration](../src/bungeo_agent/agent.py) and [search restriction callback](../src/bungeo_agent/agent.py).
 
 | Tool | Collection | Behavior and main inputs | Retrieval method | Example prompt |
 |---|---|---|---|---|
@@ -72,6 +72,6 @@ These tools are provided by ADK's `MongoDbToolset`. See the application's [Tools
 
 | Component | Responsibility | Caller |
 |---|---|---|
-| [`MongoDbSessionService` construction](../src/bungeo_agent/runtime.py#L31) | Persisting and restoring conversations and state | ADK runtime |
+| [`MongoDbSessionService` construction](../src/bungeo_agent/runtime.py) | Persisting and restoring conversations and state | ADK runtime |
 
 The application does not use `MongoDbMemoryService` or the general conversation-recall tool `load_memory`. Custom tools and Toolset handle long-term data instead.

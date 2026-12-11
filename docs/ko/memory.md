@@ -10,12 +10,12 @@
 
 | 구성 요소 | 역할 | 이 앱에서의 사용 |
 |---|---|---|
-| [`MongoDbSessionService`](../../src/bungeo_agent/runtime.py#L31) | ADK의 세션 저장 서비스 | 런타임이 대화 이벤트와 세션 상태를 저장·복원 |
+| [`MongoDbSessionService`](../../src/bungeo_agent/runtime.py) | ADK의 세션 저장 서비스 | 런타임이 대화 이벤트와 세션 상태를 저장·복원 |
 | `MongoDbMemoryService` | ADK의 장기 기억 서비스 | 사용하지 않음 |
-| [`MongoDbToolset`](../../src/bungeo_agent/agent.py#L210) | ADK의 MongoDB 검색 도구 묶음 | 가게 설명의 하이브리드·벡터 검색 제공 |
+| [`MongoDbToolset`](../../src/bungeo_agent/agent.py) | ADK의 MongoDB 검색 도구 묶음 | 가게 설명의 하이브리드·벡터 검색 제공 |
 | [커스텀 도구](../../src/bungeo_agent/tools.py) | 앱에서 작성한 Python 함수 | 현재 대화의 조건과 방문·취향·가게 정보의 저장과 조회 |
 
-서비스와 Toolset 링크는 라이브러리 내부 구현이 아니라 이 앱의 생성·설정 코드로 연결됩니다. 각 커스텀 도구의 함수 정의는 [도구 상세](tools.md)에서 바로 열 수 있습니다.
+서비스와 Toolset 링크는 라이브러리 내부 구현이 아니라 이 앱의 생성·설정 코드로 연결됩니다. 커스텀 도구의 함수명과 소스 파일은 [도구 상세](tools.md)에서 확인할 수 있습니다.
 
 장기 기억은 사용하지만 `MongoDbMemoryService`로 구현하지 않았습니다. 앱이 직접 설계한 `visits`, `profiles`, `stalls` 컬렉션과 커스텀 도구로 관리합니다. 일반 대화 회상용 `load_memory` 도구도 사용하지 않습니다.
 

@@ -10,9 +10,7 @@
 
 시드의 가게·방문·대기 시간은 모두 가상 데이터입니다.
 
-**GDG DevFest 참가자:** [서울 실습 안내서](docs/ko/demo-seoul.md) 또는 [인천 실습 안내서](docs/ko/demo-incheon.md)에서 준비부터 실습까지 순서대로 따라가세요.
-
-**대만 발표용 변형:** 같은 메모리 구현에 타이베이 시드와 발표 대본을 적용한 [영어 홍도우빙 데모](docs/demo-taiwan.md).
+데모 안내서: [서울](docs/ko/demo-seoul.md) · [인천](docs/ko/demo-incheon.md) · [대만 홍도우빙(영어)](docs/demo-taiwan.md).
 
 ## 준비물
 

@@ -38,7 +38,7 @@ export DEMO_THEME=hongdoubing
 uv run python -m bungeo_agent.seed_data --venue taipei --reset
 ```
 
-**`--reset` deletes existing demo domain data, sessions, and events.** Use only a dedicated demo database. It preserves indexes and unrelated collections; see the [exact deletion scope](demo.md#resetting-and-switching-venues). Reusing the database avoids allocating another pair of Atlas search indexes.
+**`--reset` deletes existing demo domain data, sessions, and events.** Use only a dedicated demo database. It preserves indexes and unrelated collections; see the [exact deletion scope](setup.md#resetting-and-switching-venues). Reusing the database avoids allocating another pair of Atlas search indexes.
 
 Wait for both search indexes to be READY **and for Taiwan documents to be searchable**. Index status alone does not confirm that reseeded documents have replaced the previous dataset in search results.
 
@@ -51,6 +51,8 @@ uv run adk web \
 Open [ADK Web](http://127.0.0.1:8000/dev-ui/) and select `boongeo_web`. Internal package, app, and agent identifiers retain their original names. The agent introduces itself as **Wheel Cake Guide** and answers in English.
 
 Keep `DEMO_THEME=hongdoubing` set in every process accessing this demo, including the terminal runner. Alternatively, set it in `.env` before starting processes. There is no in-chat theme switch. Do not mix Korean and Taiwan datasets or restore conversations from a different theme.
+
+Visit, report, and preference timestamps are stored in UTC; custom tool results use Taiwan time (`+08:00`). Previously saved tool results and ADK event timestamps are unchanged.
 
 ### Initial data
 
@@ -173,5 +175,5 @@ New notes become searchable asynchronously. Verify writes immediately with docum
 - Rehearse all prompts with the selected Gemini model before the talk; tool selection and wording are model-dependent.
 - If Gemini returns a temporary 503 after a tool call, inspect the saved documents and Events before retrying. A failed final answer does not mean the preceding write was rolled back.
 - For a repeatable opening, stop the app, rerun the Taiwan reset command, verify search visibility, and restart.
-- To return to Korea, stop the app, set `DEMO_THEME=bungeoppang`, and follow the [Seoul/Incheon reset instructions](demo.md#resetting-and-switching-venues). Resetting restores initial seed data, not previous conversations.
+- To return to Korea, stop the app, set `DEMO_THEME=bungeoppang`, and follow the [Seoul/Incheon reset instructions](setup.md#resetting-and-switching-venues). Resetting restores initial seed data, not previous conversations.
 - The optional Streamlit helper retains its Korean UI and is not part of this English presentation.

@@ -10,7 +10,7 @@ In this hands-on workshop, you'll use Google ADK and Gemini to build an agent th
 
 All seeded stalls, visits, and queue times are fictional.
 
-**Taiwan talk variant:** an [English-language hongdoubing demo](docs/demo-taiwan.md) with the same memory implementation, a dedicated Taipei dataset, and a presentation walkthrough.
+Demo guides: [Seoul (Korean)](docs/ko/demo-seoul.md) · [Incheon (English)](docs/demo.md) · [Incheon (Korean)](docs/ko/demo-incheon.md) · [Taiwan (English)](docs/demo-taiwan.md).
 
 ## Requirements
 
@@ -22,6 +22,8 @@ All seeded stalls, visits, and queue times are fictional.
 See [setup](docs/setup.md) for credentials, permissions, index requirements, and usage limits.
 
 ## Quick start
+
+If `.env` already exists, skip the copy command.
 
 ```bash
 uv sync --extra dev
@@ -61,7 +63,7 @@ ADK Web is the main UI. An optional [Streamlit session-restoration shell](docs/d
 - [Setup](docs/setup.md): Google/Atlas configuration and data handling
 - [Memory architecture](docs/memory.md): service and tool responsibilities, memory types, and stored documents
 - [Tools](docs/tools.md): inputs, target collections, and search behavior
-- [Demo](docs/demo.md): Seoul/Incheon seeds, chat prompts, and database checks
+- [Incheon demo](docs/demo.md): seed, chat prompts, and database checks
 - [Development](docs/development.md): source layout, entrypoints, and tests
 
-Venue switching uses the same database and indexes. Follow the [demo reset instructions](docs/demo.md#resetting-and-switching-venues); `--reset` deletes demo data, including sessions and events.
+Venue switching uses the same database and indexes. Follow the [demo reset instructions](docs/setup.md#resetting-and-switching-venues); `--reset` deletes demo data, including sessions and events.

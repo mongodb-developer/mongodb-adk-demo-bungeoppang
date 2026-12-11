@@ -282,16 +282,59 @@ def test_summarize_visits_groups_by_stall_and_serializes_dates(monkeypatch) -> N
     "visited_at",
     [datetime(2026, 12, 11, 16, 2), datetime(2026, 12, 11, 16, 2, tzinfo=timezone.utc)],
 )
-def test_recent_visits_return_korea_time_without_changing_query(monkeypatch, visited_at) -> None:
+@pytest.mark.parametrize(
+    ("theme", "expected"),
+    [
+        ("bungeoppang", "2026-12-12T01:02:00+09:00"),
+        ("hongdoubing", "2026-12-12T00:02:00+08:00"),
+    ],
+)
+def test_recent_visits_return_local_time_without_changing_query(
+    monkeypatch, visited_at, theme, expected,
+) -> None:
+    monkeypatch.setenv("DEMO_THEME", theme)
     visits = MagicMock()
     visits.find.return_value.sort.return_value.limit.return_value = [
         {"visited_at": visited_at}
     ]
     monkeypatch.setattr(tools, "get_database", lambda: FakeDatabase(visits=visits))
 
-    assert tools.find_recent_visit()[0]["visited_at"] == "2026-12-12T01:02:00+09:00"
+    assert tools.find_recent_visit()[0]["visited_at"] == expected
     cutoff = visits.find.call_args.args[0]["visited_at"]["$gte"]
     assert cutoff.tzinfo == timezone.utc
+
+
+@pytest.mark.parametrize(
+    ("theme", "expected"),
+    [
+        ("bungeoppang", "2026-12-11T23:02:00+09:00"),
+        ("hongdoubing", "2026-12-11T22:02:00+08:00"),
+    ],
+)
+def test_nearby_stall_observations_return_local_time(monkeypatch, theme, expected) -> None:
+    monkeypatch.setenv("DEMO_THEME", theme)
+    observed_at = datetime(2026, 12, 11, 14, 2)
+    stalls = MagicMock()
+    stalls.aggregate.return_value = [
+        {"name": "demo", "observations": [{"observed_at": observed_at, "note": "crisp"}]}
+    ]
+    monkeypatch.setattr(tools, "get_database", lambda: FakeDatabase(stalls=stalls))
+    context = _tool_context()
+    context.state = {}
+
+    results = tools.find_nearby_stalls(context, latitude=25.0, longitude=121.5)
+
+    assert results[0]["observations"] == [{"observed_at": expected, "note": "crisp"}]
+    assert stalls.aggregate.return_value[0]["observations"][0]["observed_at"] == observed_at
+
+
+def test_taiwan_preferences_return_local_time(monkeypatch) -> None:
+    monkeypatch.setenv("DEMO_THEME", "hongdoubing")
+    profiles = MagicMock()
+    profiles.find_one.return_value = {"updated_at": datetime(2026, 12, 11, 14, 2)}
+    monkeypatch.setattr(tools, "get_database", lambda: FakeDatabase(profiles=profiles))
+
+    assert tools.get_user_preferences()["updated_at"] == "2026-12-11T22:02:00+08:00"
 
 
 @pytest.mark.parametrize("filling", ["피자붕어빵", None])

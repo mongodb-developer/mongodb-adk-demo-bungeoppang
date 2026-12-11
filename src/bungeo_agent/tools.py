@@ -26,14 +26,20 @@ def _normalize_filling(value: str) -> str:
 
 
 def _iso_dates(document: dict[str, Any]) -> dict[str, Any]:
-    for key, value in document.items():
+    local_timezone = timezone(timedelta(hours=get_theme().utc_offset_hours))
+
+    def convert(value: Any) -> Any:
         if isinstance(value, datetime):
-            if get_theme().name == "bungeoppang":
-                if value.tzinfo is None:
-                    value = value.replace(tzinfo=timezone.utc)
-                value = value.astimezone(timezone(timedelta(hours=9)))
-            document[key] = value.isoformat()
-    return document
+            if value.tzinfo is None:
+                value = value.replace(tzinfo=timezone.utc)
+            return value.astimezone(local_timezone).isoformat()
+        if isinstance(value, dict):
+            return {key: convert(item) for key, item in value.items()}
+        if isinstance(value, list):
+            return [convert(item) for item in value]
+        return value
+
+    return {key: convert(value) for key, value in document.items()}
 
 
 def find_recent_visit(filling: str | None = None, days: int = 7) -> list[dict[str, Any]]:
@@ -229,9 +235,7 @@ def get_user_preferences() -> dict[str, Any]:
     )
     if not profile:
         return {"message": "No saved preferences."}
-    if get_theme().name == "bungeoppang":
-        return _iso_dates(profile)
-    return profile
+    return _iso_dates(profile)
 
 
 def update_preference(

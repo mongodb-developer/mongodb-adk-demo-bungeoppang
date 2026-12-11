@@ -61,7 +61,23 @@ ADK's SessionService manages the session and event indexes.
 
 - The seed command checks existing search index names and definitions and raises an error if it finds an incompatible definition.
 - Search indexes and embeddings are created and updated asynchronously. Check both READY status and whether the documents are actually searchable.
-- Switching venues reuses the same database and indexes. See the [reset procedure](demo.md#resetting-and-switching-venues).
+- Switching venues reuses the same database and indexes. See the [reset procedure](#resetting-and-switching-venues).
+
+## Resetting and switching venues
+
+Stop ADK Web, Streamlit, and terminal agents before switching venues. Use a dedicated demo database.
+
+**`--reset` deletes all documents in `stalls`, `visits`, `profiles`, `sessions`, `events`, `app_states`, `user_states`, and the legacy `memories`, `sightings`, and `playbooks` collections.** It preserves the database, indexes, and other collections.
+
+For Seoul or Incheon, set `DEMO_THEME=bungeoppang` and run one command:
+
+```bash
+uv run python -m bungeo_agent.seed_data --venue seoul --reset
+# Or, for Incheon:
+uv run python -m bungeo_agent.seed_data --venue incheon --reset
+```
+
+For Taipei, follow the [Taiwan preparation instructions](demo-taiwan.md#prepare-the-demo). After resetting, check that the search indexes are READY and the new documents are searchable before restarting the app. Existing conversations are not restored.
 
 ## Data handling
 

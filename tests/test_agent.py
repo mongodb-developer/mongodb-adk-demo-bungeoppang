@@ -39,6 +39,7 @@ def test_hongdoubing_instruction_and_metadata_use_english(monkeypatch) -> None:
     prompt = _instruction(SimpleNamespace(state={}))
     assert "Wheel Cake Guide" in prompt
     assert "Respond in English." in prompt
+    assert "Taiwan time (UTC+08:00)" in prompt
     assert "`taro`: Taro" in prompt
     assert "Supported preference categories: favorite_fillings, preferred_texture." in prompt
     assert "붕어" not in prompt

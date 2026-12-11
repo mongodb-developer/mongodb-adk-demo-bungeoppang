@@ -14,6 +14,8 @@ class DemoTheme:
     geocoding_language: str
     geocoding_region: str
     venues: tuple[str, ...]
+    time_zone_name: str
+    utc_offset_hours: int
     supports_bite_order: bool = False
 
     @property
@@ -59,6 +61,8 @@ THEMES = {
         geocoding_language="ko",
         geocoding_region="kr",
         venues=("seoul", "incheon"),
+        time_zone_name="Korea Standard Time",
+        utc_offset_hours=9,
         supports_bite_order=True,
     ),
     "hongdoubing": DemoTheme(
@@ -72,6 +76,8 @@ THEMES = {
         geocoding_language="en",
         geocoding_region="tw",
         venues=("taipei",),
+        time_zone_name="Taiwan time",
+        utc_offset_hours=8,
     ),
 }
 

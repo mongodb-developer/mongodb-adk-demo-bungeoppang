@@ -1,6 +1,6 @@
 # GDG DevFest Seoul 붕어빵 에이전트 실습
 
-[English](../demo.md) · [환경 설정](setup.md) · [메모리 구성](memory.md) · [도구 상세](tools.md)
+[Incheon walkthrough (English)](../demo.md) · [환경 설정](setup.md) · [메모리 구성](memory.md) · [도구 상세](tools.md)
 
 GDG DevFest Seoul 실습 안내서입니다. 준비를 마친 뒤 발표자와 함께 1번부터 진행하세요. NTU 영어 홍도우빙 발표는 [대만 데모 문서](../demo-taiwan.md)를 참고하세요.
 
@@ -10,7 +10,7 @@ GDG DevFest Seoul 실습 안내서입니다. 준비를 마친 뒤 발표자와 �
 - 데이터: 가게·방문·대기 시간은 모두 가상입니다. 좌표는 공공장소 기준점이며 실존 노점·영업 여부와 무관합니다.
 - 확인: 모델 답변뿐 아니라 도구 입력·응답과 실제 저장 문서를 살펴봅니다. 답변과 도구 선택은 매번 달라질 수 있습니다.
 
-영문판의 채팅은 한국어 대사를 번역한 예시입니다. 시드와 에이전트의 속재료 표시 지침은 한국어를 기준으로 합니다.
+영문 안내서는 인천 실습을 기준으로 합니다. 시드와 에이전트의 속재료 표시 지침은 한국어를 기준으로 합니다.
 
 ## 실습 전 준비
 
@@ -202,7 +202,7 @@ DB 확인: 세션 B에 A의 `working_context` 자동 복사 없음, 장기 기�
 
 > 이 프로젝트에서 방문 한 건을 저장할 때 `visits`와 `stalls`가 함께 갱신되는 코드 경로를 찾아줘. 트랜잭션 경계와 각 문서에 저장되는 필드를 파일과 줄 번호로 설명해줘. 코드는 수정하지 마.
 
-[`record_visit`](../../src/bungeo_agent/tools.py#L61)과 [`update_stall_from_visit`](../../src/bungeo_agent/stall_memory.py)을 열어 AI의 설명이 코드와 저장 문서에 맞는지 확인합니다. 코딩 에이전트가 없다면 편집기에서 직접 살펴봐도 됩니다.
+[`record_visit`](../../src/bungeo_agent/tools.py)과 [`update_stall_from_visit`](../../src/bungeo_agent/stall_memory.py)을 열어 AI의 설명이 코드와 저장 문서에 맞는지 확인합니다. 코딩 에이전트가 없다면 편집기에서 직접 살펴봐도 됩니다.
 
 ## 선택: 가게의 최근 메모 3개
 

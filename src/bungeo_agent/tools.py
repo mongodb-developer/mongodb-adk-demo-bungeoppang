@@ -28,6 +28,10 @@ def _normalize_filling(value: str) -> str:
 def _iso_dates(document: dict[str, Any]) -> dict[str, Any]:
     for key, value in document.items():
         if isinstance(value, datetime):
+            if get_theme().name == "bungeoppang":
+                if value.tzinfo is None:
+                    value = value.replace(tzinfo=timezone.utc)
+                value = value.astimezone(timezone(timedelta(hours=9)))
             document[key] = value.isoformat()
     return document
 
@@ -223,7 +227,11 @@ def get_user_preferences() -> dict[str, Any]:
         {"_id": DEMO_USER_ID},
         {"_id": 0},
     )
-    return profile or {"message": "No saved preferences."}
+    if not profile:
+        return {"message": "No saved preferences."}
+    if get_theme().name == "bungeoppang":
+        return _iso_dates(profile)
+    return profile
 
 
 def update_preference(

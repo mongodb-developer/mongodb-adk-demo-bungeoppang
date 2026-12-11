@@ -23,9 +23,9 @@ The seed data and the agent's filling-name guidance remain Korean-oriented; tran
 | Location description for queries | 서울특별시 강남구 테헤란로7길 22 | 송도컨벤시아 |
 | Seed selection | `--venue seoul` | `--venue incheon` |
 | Stall neighborhood | 서울 강남구 역삼동 | 인천 연수구 송도동 |
-| Stall to register during the demo | 과학기술회관 정문 옆 피자붕어빵 | 송도컨벤시아 정문 옆 피자붕어빵 |
+| Stall to register during the demo | 과학기술회관 정문 옆 피자붕어빵 | 송도동 붕어빵 찐맛집 |
 
-For Seoul lookups, use the street address without the building name. For Incheon, use only `송도컨벤시아`. Google Maps has returned partial matches for both `인천 연수구 센트럴로 123 송도컨벤시아` and `송도컨벤시아 정문 옆`. Keep ‘정문 옆’ in the stall name, not in the lookup address.
+For Seoul lookups, use the street address without the building name. For Incheon, use only `송도컨벤시아`. Google Maps has returned partial matches for both `인천 연수구 센트럴로 123 송도컨벤시아` and `송도컨벤시아 정문 옆`. Keep the stall name separate from the lookup location, and do not append descriptions such as ‘정문 옆’ to the lookup address.
 
 ### Stall placement
 
@@ -117,7 +117,7 @@ Seoul prompt:
 
 Incheon prompt:
 
-> I heard there's a stall called ‘송도컨벤시아 정문 옆 피자붕어빵’ in 인천 연수구 송도동. Its location is 송도컨벤시아. Apparently it sells pizza bungeoppang, and I'd like to try it. Remember it for me.
+> I heard there's a stall called ‘송도동 붕어빵 찐맛집’ in 인천 연수구 송도동. Its location is 송도컨벤시아. Apparently it sells pizza bungeoppang, and I'd like to try it. Remember it for me.
 
 - **Tool:** `record_stall`.
 - **Incheon location argument:** `location_description: "송도컨벤시아"`.
@@ -146,12 +146,12 @@ Incheon prompt:
 
 Check that step 2 saved the stall's `location` and that the follow-up geospatial search returns it, then enter:
 
-> I just visited ‘송도컨벤시아 정문 옆 피자붕어빵’, the stall I mentioned earlier. I had pizza bungeoppang and give it 5 out of 5. The shell was crisp and the cheese stretched into long strings. The owner looked like G-Dragon.
+> I just visited that 찐맛집 I mentioned earlier. I had pizza bungeoppang and give it 5 out of 5. The shell was crisp and the cheese stretched into long strings. The owner looked like Ma Dong-seok but cooked the bungeoppang with a remarkably delicate touch.
 
 - **Tool:** `record_visit`.
 - **Incheon location argument:** omit `location_description` to reuse the existing coordinates.
 - **`visits`:** seven documents; the new visit contains the rating, note, and `source_session_id`.
-- **Link:** the visit's `stall_id` matches the `_id` registered in step 2.
+- **Link:** the visit's `stall_id` matches the `_id` registered in step 2. Check that the model resolves `찐맛집` to the full name of the previously registered stall.
 - **`stalls`:** the report remains, a note with `visit_id` is added, and `search_text` is updated.
 - **Unchanged:** six stalls; pizza is not automatically added to preferences.
 - **If the answer fails:** check `events` and `visits` first. If the visit was saved, do not resend the same visit report.
@@ -196,7 +196,7 @@ Users describe what they want to eat or what they remember. Leave search methods
 |---|---|---|
 | Distance and filling | "I'd like pizza bungeoppang near the venue. Find stalls within 1.5 km." | `find_nearby_stalls` includes the new stall |
 | Texture and filling | "I'd like custard bungeoppang with a thin, crisp shell. Is there a stall where the cream fills it right to the tail?" | The crisp-shell stall's description and offerings support the answer |
-| Remembered visit details | "What was that pizza bungeoppang stall where the owner looked like G-Dragon and the cheese stretched into long strings?" | The note saved in step 3 identifies the newly registered stall |
+| Remembered visit details | Seoul: "What was that pizza bungeoppang stall where the owner looked like G-Dragon and the cheese stretched into long strings?" Incheon: "What was that pizza bungeoppang stall where the owner looked like Ma Dong-seok and the cheese stretched into long strings?" | The note saved in step 3 identifies the newly registered stall |
 
 Replace “the venue” with its actual query address: session B does not yet have a saved location. Wait for the new note to be indexed before asking about its details.
 
@@ -205,10 +205,17 @@ Presenter checks:
 - The agent may choose `mongodb_hybrid_search` or `mongodb_vector_search` for descriptions and observations. Check the actual search results and supporting documents rather than requiring a particular tool.
 - Hybrid search combines `$search` and `$vectorSearch` results with `$rankFusion`; vector search uses semantic similarity. Explain the distinction through tool execution and implementation, not by asking the user to switch algorithms.
 
-Final prompt:
+Final prompt for Seoul:
 
 > Check my preferences and pick a pizza bungeoppang stall near the venue for today. I'd prefer somewhere with a short wait.
 
+Final prompt for Incheon:
+
+> You know what I like, right? Recommend a bungeoppang stall for me~
+
+- Incheon: check whether the prior nearby search saved Songdo Convensia and pizza as session conditions. In a new session, provide the location again.
+- Incheon: check the stored preferences and evidence for the recommendation. Red bean is also a favorite, so neither pizza nor a particular stall is guaranteed; the earlier pizza condition may also affect the result.
+- Distances are between reference points, not actual travel distances. If wait times are mentioned, check the stall's `queue_note`; missing wait information is unknown and seeded wait times are fictional.
 - Check how the answer combines preferences, distance, and relevant visit history.
 - Rankings, scores, and natural-language tool selection can vary with the model and index state.
 - Search for new notes only after Atlas has indexed them. Immediately after a write, use document queries and geospatial search to verify it.

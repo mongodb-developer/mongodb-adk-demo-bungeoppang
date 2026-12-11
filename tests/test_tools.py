@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from types import SimpleNamespace
 from unittest.mock import MagicMock
 
@@ -118,7 +118,9 @@ def test_record_visit_trims_user_input_and_records_session(
     assert visits.insert_one.call_args.kwargs["session"] is (
         stalls.find_one_and_update.call_args.kwargs["session"]
     )
-    assert result["visited_at"] == saved["visited_at"].isoformat()
+    assert result["visited_at"] == saved["visited_at"].astimezone(
+        timezone(timedelta(hours=9))
+    ).isoformat()
     assert "_id" not in result
 
 
@@ -273,7 +275,23 @@ def test_summarize_visits_groups_by_stall_and_serializes_dates(monkeypatch) -> N
     pipeline = visits.aggregate.call_args.args[0]
     assert pipeline[0]["$match"]["user_id"] == "demo-user"
     assert pipeline[1]["$group"]["_id"] == "$stall_id"
-    assert result[0]["last_visited_at"] == last_visited_at.isoformat()
+    assert result[0]["last_visited_at"] == "2026-11-20T09:00:00+09:00"
+
+
+@pytest.mark.parametrize(
+    "visited_at",
+    [datetime(2026, 12, 11, 16, 2), datetime(2026, 12, 11, 16, 2, tzinfo=timezone.utc)],
+)
+def test_recent_visits_return_korea_time_without_changing_query(monkeypatch, visited_at) -> None:
+    visits = MagicMock()
+    visits.find.return_value.sort.return_value.limit.return_value = [
+        {"visited_at": visited_at}
+    ]
+    monkeypatch.setattr(tools, "get_database", lambda: FakeDatabase(visits=visits))
+
+    assert tools.find_recent_visit()[0]["visited_at"] == "2026-12-12T01:02:00+09:00"
+    cutoff = visits.find.call_args.args[0]["visited_at"]["$gte"]
+    assert cutoff.tzinfo == timezone.utc
 
 
 @pytest.mark.parametrize("filling", ["피자붕어빵", None])
@@ -313,7 +331,9 @@ def test_record_stall_saves_report_without_a_visit(
     assert fields["offerings"]["$setUnion"][1]["$literal"] == (
         [{"filling": "pizza", "label": "피자"}] if filling else []
     )
-    assert result["observed_at"] == observation["observed_at"].isoformat()
+    assert result["observed_at"] == observation["observed_at"].astimezone(
+        timezone(timedelta(hours=9))
+    ).isoformat()
     assert result["filling"] == ("pizza" if filling else None)
 
 

@@ -8,6 +8,8 @@ There are eight custom tools and two search tools provided by ADK's `MongoDbTool
 
 Examples and food-specific preferences use the default bungeoppang theme. The [Taiwan variant](demo-taiwan.md) uses the same tools with English labels, custard/red bean/taro fillings, and no bite-order category.
 
+Visit, report, and preference timestamps are stored in UTC. Custom tool results in the bungeoppang theme return them in Korea time (`+09:00`); previously saved tool results and ADK event timestamps are not changed.
+
 ## Remembering current conversation constraints
 
 | Tool | Storage | Behavior and main inputs | Example prompt |

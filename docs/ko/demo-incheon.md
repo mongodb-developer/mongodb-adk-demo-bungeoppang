@@ -10,27 +10,9 @@
 
 ## 준비
 
-[공통 준비](setup.md#공통-준비-계정과-환경-변수)에서 저장소와 `.env`를 준비한 뒤 [직접 설정](setup.md#직접-설정)을 따릅니다. 시드 명령은 **인천**을 선택하세요.
+먼저 [행사 크레딧 안내](https://docs.google.com/presentation/d/1QovCvlWVWc7NdMG5Ryvm-ge1umj9Na9b4IChKmRr-2c/mobilepresent?slide=id.g3fa6c9edb76_18_2916)에 따라 크레딧을 등록하고 Google Cloud 프로젝트를 준비하세요. 이어서 [공통 준비](setup.md#공통-준비-계정과-환경-변수)에서 저장소와 `.env`를 준비한 뒤 [직접 설정](setup.md#직접-설정)을 따릅니다. 시드 명령은 **인천**을 선택하세요.
 
 시드 명령은 `--reset` 없이도 같은 ID의 가게·방문·프로필을 갱신할 수 있습니다. 처음부터 다시 실습하려면 [초기화 절차](#데모-초기화)를 확인합니다.
-
-### 실행과 사전 확인
-
-Atlas에서 시드 가게 5건, 방문 6건, 프로필 1건과 `stalls_search_index`·`stalls_vector_index`의 READY 상태를 확인한 뒤 프로젝트 루트에서 실행합니다.
-
-```bash
-uv run adk web --session_service_uri=bungeo-mongodb://sessions dev/adk_web
-```
-
-[ADK Web](http://127.0.0.1:8000/dev-ui/)에서 `boongeo_web`을 선택하고 각각 입력합니다.
-
-> 껍질이 얇고 바삭한 슈크림 붕어빵 먹고 싶어. 크림이 꼬리까지 꽉 찬 집 있어?
-
-> 송도컨벤시아 기준으로 반경 1.5km 안의 슈크림 붕어빵 가게를 찾아줘.
-
-Events에서 첫 질문의 설명 검색 도구와 두 번째 질문의 `find_nearby_stalls` 응답에 시드 가게가 나오는지 확인합니다. 설명 검색은 에이전트가 `mongodb_hybrid_search` 또는 `mongodb_vector_search`를 선택할 수 있습니다. READY 상태여도 검색 반영은 비동기입니다. 검색이 비어 있으면 반영을 기다려 다시 확인하고, 오류가 나면 [문제 해결](#문제-해결)을 참고합니다.
-
-사전 확인 뒤 **새 세션 A**를 만듭니다. 나중에 만들 세션 B와 같은 Web 사용자로 진행합니다. 도메인 도구의 사용자 ID는 Web 사용자와 별개로 `demo-user`입니다.
 
 ## 인천 시드
 
@@ -62,21 +44,29 @@ Events에서 첫 질문의 설명 검색 도구와 두 번째 질문의 `find_ne
 - 최근 7일 슈크림 방문: 황금잉어빵 한 건, 3일 전
 - 초기 취향: 팥, 바삭한 식감, 꼬리부터 먹기
 
-## 데모 초기화
+## 실행과 사전 확인
 
-처음부터 다시 실습할 때만 사용합니다. 앱을 종료하고 [삭제·보존 범위](setup.md#데모-초기화)를 확인한 뒤 실행하세요.
+Atlas에서 시드 가게 5건, 방문 6건, 프로필 1건과 `stalls_search_index`·`stalls_vector_index`의 READY 상태를 확인한 뒤 프로젝트 루트에서 실행합니다.
 
 ```bash
-uv run python -m bungeo_agent.seed_data --venue incheon --reset
+uv run adk web --session_service_uri=bungeo-mongodb://sessions dev/adk_web
 ```
 
-**`--reset`은 세션·이벤트를 포함한 대상 컬렉션의 모든 문서를 삭제합니다. 데모 전용 DB에서만 실행하세요.** 이후 [실행과 사전 확인](#실행과-사전-확인)을 다시 진행합니다.
+[ADK Web](http://127.0.0.1:8000/dev-ui/)에서 `boongeo_web`을 선택하고 각각 입력합니다.
+
+> 팥소가 듬뿍 들어간 붕어빵 집 있어?
+
+> 송도컨벤시아 기준으로 반경 1.5km 안의 슈크림 붕어빵 가게를 찾아줘.
+
+Events에서 첫 질문의 설명 검색 도구와 두 번째 질문의 `find_nearby_stalls` 응답에 시드 가게가 나오는지 확인합니다. 설명 검색은 에이전트가 `mongodb_hybrid_search` 또는 `mongodb_vector_search`를 선택할 수 있습니다. READY 상태여도 검색 반영은 비동기입니다. 검색이 비어 있으면 반영을 기다려 다시 확인하고, 오류가 나면 [문제 해결](#문제-해결)을 참고합니다.
+
+사전 확인 뒤 **새 세션 A**를 만듭니다. 나중에 만들 세션 B와 같은 Web 사용자로 진행합니다. 도메인 도구의 사용자 ID는 Web 사용자와 별개로 `demo-user`입니다.
 
 ## 1. 현재 조건 저장·조회
 
 세션 A 시작:
 
-> 지금 송도컨벤시아에 있어. 오늘은 슈크림으로 먹고 싶어. 이 위치와 속재료를 이번 대화 조건으로 기억하고, 반경 1.5km 안에서 찾아줘.
+> 지금 송도컨벤시아에 있어. 오늘은 슈크림 붕어빵 먹고 싶은데, 반경 1.5km 안에 있는 집 찾아줘.
 
 - Events: `find_nearby_stalls`의 위치·`custard` 인자와 결과. `remember_context`가 먼저 호출될 수도 있음
 - State: `working_context`의 위치 설명과 `filling: "custard"`
@@ -85,8 +75,9 @@ uv run python -m bungeo_agent.seed_data --venue incheon --reset
 
 이어서 입력:
 
-> 같은 행사장 기준으로 슈크림 말고 피자붕 가게를 찾아줘.
+> 이번엔 피자붕으로 찾아줘.
 
+- Events: 위치를 다시 말하지 않아도 `find_nearby_stalls`가 State의 위치로 검색. 모델이 위치를 인자로 채울 수도 있음
 - State: 위치는 유지되고 속재료는 `pizza`로 변경
 - `profiles`: 기존 팥 선호는 그대로
 
@@ -100,10 +91,10 @@ uv run python -m bungeo_agent.seed_data --venue incheon --reset
 
 후속 채팅:
 
-> 같은 행사장 기준으로 반경 1.5km 안의 피자붕 가게를 찾아줘. 슈크림 말고 피자로 검색해줘.
+> 아까 조건으로 다시 찾아줘.
 
-- `find_nearby_stalls`: 새 가게를 포함한 피자붕 가게 3개
-- State: 위치 유지, 속재료 `pizza`
+- `find_nearby_stalls`: State의 위치와 `pizza`로 검색. 모델이 이 조건을 인자로 직접 채울 수도 있음. 새 가게를 포함한 피자붕 가게 3개
+- State: 위치와 속재료 `pizza` 유지
 
 ## 3. 방문 저장
 
@@ -140,10 +131,10 @@ uv run python -m bungeo_agent.seed_data --venue incheon --reset
 
 | 채팅 | 도구 | 확인할 결과 |
 |---|---|---|
+| “최근 7일에 먹은 피자붕 기록 보여줘.” | `find_recent_visit` | 시드 방문과 방금 저장한 방문 |
 | “최근 7일 동안 슈크림 먹은 곳 어디였지?” | `find_recent_visit` | 인천대입구역 앞 황금잉어빵 한 건 |
 | “최근 30일에 제일 자주 간 가게는?” | `summarize_visits` | 황금잉어빵 3회, 피자붕어빵 2회, 나머지 각 1회 |
 | “내가 좋아하는 속재료 뭐였지?” | `get_user_preferences` | 팥·피자 |
-| “최근 7일에 먹은 피자붕 기록 보여줘.” | `find_recent_visit` | 시드 방문과 방금 저장한 방문 |
 
 세션 B에 A의 `working_context`가 자동 복사되지 않았는지, 장기 기억 문서는 유지되는지 확인합니다.
 
@@ -176,6 +167,16 @@ uv run python -m bungeo_agent.seed_data --venue incheon --reset
 ## 선택: 가게의 최근 메모 3개
 
 같은 가게에 추가 방문 메모를 남겨 제보·방문 합계 4개 이상을 만든 뒤 `visits`의 전체 방문 이력과 `stalls.observations`의 최근 3개 제한을 비교합니다. 재시연 전 초기화가 필요합니다.
+
+## 데모 초기화
+
+처음부터 다시 실습할 때만 사용합니다. 앱을 종료하고 [삭제·보존 범위](setup.md#데모-초기화)를 확인한 뒤 실행하세요.
+
+```bash
+uv run python -m bungeo_agent.seed_data --venue incheon --reset
+```
+
+**`--reset`은 세션·이벤트를 포함한 대상 컬렉션의 모든 문서를 삭제합니다. 데모 전용 DB에서만 실행하세요.** 이후 [실행과 사전 확인](#실행과-사전-확인)을 다시 진행합니다.
 
 ## 문제 해결
 

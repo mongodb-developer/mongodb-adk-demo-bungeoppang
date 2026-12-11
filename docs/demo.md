@@ -89,7 +89,7 @@ Start session A. Seoul prompt:
 
 Incheon prompt:
 
-> I'm at 송도컨벤시아. I'd like custard bungeoppang today. Remember this location and filling for this conversation, and find stalls within 1.5 km.
+> I'm at 송도컨벤시아. I'd like custard bungeoppang today. Find stalls within 1.5 km.
 
 - **Tool:** `find_nearby_stalls`; the model may also call `remember_context` first.
 - **State:** `working_context` contains the location description and `filling: "custard"`.
@@ -97,10 +97,15 @@ Incheon prompt:
 - **Results:** three custard stalls, including the venue stall; the outside-radius red bean stall is excluded.
 - **Unchanged:** the saved red bean preference in `profiles`. Today's search constraints are separate from lasting preferences.
 
-Then ask:
+Then ask. Seoul prompt:
 
 > Using the same venue as the reference point, find pizza bungeoppang stalls instead of custard.
 
+Incheon prompt:
+
+> Now find pizza bungeoppang instead.
+
+- **Incheon tool call:** the location is not repeated, so `find_nearby_stalls` uses the location in State. The model may still fill in the location argument.
 - **State:** the location remains unchanged and the filling changes to `pizza`.
 - **`profiles`:** the saved red bean preference remains unchanged.
 
@@ -119,13 +124,17 @@ Incheon prompt:
 - **Database:** a new `stalls` document with `pizza`, coordinates, location attribution, and `observations.source_type: "report"`.
 - **Unchanged:** six visits and the red bean preference. A stall report creates neither a visit nor a preference.
 
-Follow-up:
+Seoul follow-up:
 
 > Using the same venue as the reference point, find pizza bungeoppang stalls within 1.5 km. Search for pizza instead of custard.
 
-- **Tool:** `find_nearby_stalls`; the model may also call `remember_context` first.
+Incheon follow-up:
+
+> Search again with the same conditions as before.
+
+- **Tool:** `find_nearby_stalls`; the model may also call `remember_context` first. In Incheon, both the location and `pizza` come from State; the model may pass them as explicit arguments.
 - **Results:** three pizza stalls, including the new one.
-- **State:** location unchanged; filling changed to `pizza`.
+- **State:** location and `pizza` filling unchanged.
 
 ## 3. Record a visit
 
@@ -172,10 +181,10 @@ Create session B for the same Web user, without copying the previous conversatio
 
 | Prompt | Tool | Expected result |
 |---|---|---|
+| "Show my pizza bungeoppang visits from the last seven days." | `find_recent_visit` | The seeded visit and the visit just recorded |
 | "Where did I have custard bungeoppang in the last seven days?" | `find_recent_visit` | One visit, at the venue's crisp-shell stall |
 | "Which stall did I visit most in the last 30 days?" | `summarize_visits` | Crisp-shell stall: three; pizza stall: two; the other visited stalls: one each |
 | "What are my favorite fillings?" | `get_user_preferences` | Red bean and pizza |
-| "Show my pizza bungeoppang visits from the last seven days." | `find_recent_visit` | The seeded visit and the visit just recorded |
 
 In MongoDB, check that session B did not inherit A's `working_context`, while the long-term documents remain available.
 

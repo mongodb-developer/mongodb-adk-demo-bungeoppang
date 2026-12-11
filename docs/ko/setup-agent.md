@@ -21,7 +21,7 @@
    uv sync --extra dev
    ```
 
-3. 로컬 프로세스에서 `python-dotenv`로 `.env`를 읽어 `GEMINI_API_KEY`, `GOOGLE_MAPS_API_KEY`, `MONGODB_URI`, `MONGODB_DATABASE`의 설정 여부를 확인합니다. 예시 값이나 빈 값이면 참가자가 고치도록 안내합니다. `DEMO_THEME`은 `bungeoppang`이어야 합니다. 값은 프로세스 밖으로 출력하지 마세요.
+3. 로컬 프로세스에서 `python-dotenv`로 `.env`를 읽어 `GEMINI_API_KEY`, `GOOGLE_MAPS_API_KEY`, `MONGODB_URI`, `MONGODB_DATABASE`의 설정 여부를 확인합니다. 예시 값이나 빈 값이면 참가자가 고치도록 안내합니다. `DEMO_THEME`은 설정하지 않았거나 `bungeoppang`이어야 합니다. 값은 프로세스 밖으로 출력하지 마세요.
 4. 기존 프로세스 환경 변수는 `.env`보다 우선할 수 있습니다. 필수 변수와 `DEMO_THEME`, `GEMINI_MODEL`이 `.env` 값과 충돌하는지 같은 프로세스에서 확인하고, 충돌하는 **변수 이름만** 알린 뒤 참가자가 정리하도록 안내합니다. 비밀값을 보여주거나 다른 DB를 추측해 사용하지 마세요.
 5. 같은 실행 환경에서 로컬 프로세스와 PyMongo로 대상 DB에 연결해 컬렉션 목록을 확인합니다. 조회에 실패하면 시드를 실행하지 마세요. `stalls`, `visits`, `profiles` 중 이미 있는 컬렉션이 있다면 시드의 영향을 설명하고 참가자의 확인을 받으세요.
 6. 확인이 끝나면 요청받은 행사의 시드와 인덱스를 생성합니다. 두 명령 중 **하나만** 실행합니다.

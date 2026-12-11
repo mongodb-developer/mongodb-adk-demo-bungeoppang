@@ -63,7 +63,9 @@ ADK Web is the main UI. An optional [Streamlit session-restoration shell](docs/d
 - [Setup](docs/setup.md): Google/Atlas configuration and data handling
 - [Memory architecture](docs/memory.md): service and tool responsibilities, memory types, and stored documents
 - [Tools](docs/tools.md): inputs, target collections, and search behavior
+- [Seoul demo (Korean)](docs/ko/demo-seoul.md): seed, chat prompts, and database checks
 - [Incheon demo](docs/demo.md): seed, chat prompts, and database checks
+- [Taiwan demo](docs/demo-taiwan.md): hongdoubing seed, chat prompts, and database checks
 - [Development](docs/development.md): source layout, entrypoints, and tests
 
 Venue switching uses the same database and indexes. Follow the [demo reset instructions](docs/setup.md#resetting-and-switching-venues); `--reset` deletes demo data, including sessions and events.

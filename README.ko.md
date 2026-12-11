@@ -63,7 +63,7 @@ uv run pytest
 ## 문서
 
 - [환경 설정](docs/ko/setup.md): 키 발급, 공통 준비와 직접 설정
-- [에이전트 설정 지시](docs/ko/setup-agent.md): 코딩 에이전트로 서울 실습 환경 준비
+- [에이전트 설정 지시](docs/ko/setup-agent.md): 코딩 에이전트로 서울·인천 실습 환경 준비
 - [메모리 구성](docs/ko/memory.md): 서비스와 도구의 역할, 기억 유형과 저장 문서
 - [도구 상세](docs/ko/tools.md): 도구별 입력·대상 컬렉션·검색 방식
 - [서울 실습 안내서](docs/ko/demo-seoul.md): 사전 준비, 실습 대사와 DB 확인 항목

@@ -10,9 +10,28 @@
 
 ## 준비
 
-먼저 [행사 크레딧 안내](https://docs.google.com/presentation/d/1QovCvlWVWc7NdMG5Ryvm-ge1umj9Na9b4IChKmRr-2c/mobilepresent?slide=id.g3fa6c9edb76_18_2916)에 따라 크레딧을 등록하고 Google Cloud 프로젝트를 준비하세요. 이어서 [공통 준비](setup.md#공통-준비-계정과-환경-변수)에서 저장소와 `.env`를 준비한 뒤 [직접 설정](setup.md#직접-설정)을 따릅니다. 시드 명령은 **인천**을 선택하세요.
+먼저 [행사 크레딧 안내](https://docs.google.com/presentation/d/1QovCvlWVWc7NdMG5Ryvm-ge1umj9Na9b4IChKmRr-2c/mobilepresent?slide=id.g3fa6c9edb76_18_2916)에 따라 크레딧을 등록하고 Google Cloud 프로젝트를 준비하세요. 이어서 [공통 준비](setup.md#공통-준비-계정과-환경-변수)에서 저장소를 받고, Atlas·Gemini·Google Maps 정보를 발급해 `.env`를 직접 작성합니다.
 
-시드 명령은 `--reset` 없이도 같은 ID의 가게·방문·프로필을 갱신할 수 있습니다. 처음부터 다시 실습하려면 [초기화 절차](#데모-초기화)를 확인합니다.
+그다음 두 방법 중 하나로 의존성을 설치하고 인천 시드를 넣습니다.
+
+1. **직접 설정:** [직접 설정](setup.md#직접-설정)을 따라 하고, 시드 명령은 **인천**을 고릅니다.
+2. **에이전트 설정:** 아래 [에이전트에게 설정 맡기기](#에이전트에게-설정-맡기기)를 따릅니다.
+
+어느 쪽이든 끝나면 [실행과 사전 확인](#실행과-사전-확인)으로 넘어갑니다. 시드 명령은 `--reset` 없이도 같은 ID의 가게·방문·프로필을 갱신합니다. 처음부터 다시 하려면 [데모 초기화](#데모-초기화)를 확인합니다.
+
+### 에이전트에게 설정 맡기기
+
+Codex, GitHub Copilot, Claude Code처럼 파일을 읽고 터미널 명령을 실행하는 코딩 에이전트를 **프로젝트 폴더에서** 열고 아래 요청을 보냅니다.
+
+```text
+docs/ko/setup-agent.md를 읽고 인천 실습 환경을 설정해줘.
+.env는 내가 작성했어. 비밀값을 채팅이나 명령 출력에 노출하지 말아줘.
+```
+
+- `.env` 내용이나 접속 URI는 채팅에 붙여넣지 않습니다. 에이전트가 물으면 작성을 마쳤다고만 답합니다.
+- 명령 실행 승인 요청이 나오면 어떤 명령인지 읽고 승인합니다.
+- 에이전트의 완료 보고에서 확인하지 못한 항목이 있는지 봅니다. 권한이나 환경에 따라 일부 확인은 건너뛸 수 있습니다.
+- 도중에 직접 설정으로 바꾸려면 시드가 이미 일부 들어갔는지 먼저 확인합니다.
 
 ## 인천 시드
 
@@ -46,7 +65,7 @@
 
 ## 실행과 사전 확인
 
-Atlas에서 시드 가게 5건, 방문 6건, 프로필 1건과 `stalls_search_index`·`stalls_vector_index`의 READY 상태를 확인한 뒤 프로젝트 루트에서 실행합니다.
+Atlas에서 시드 가게 5건, 방문 6건, 프로필 1건과 `stalls_search_index`·`stalls_vector_index`의 READY 상태를 확인한 뒤 프로젝트 루트에서 실행합니다. 에이전트가 서버를 이미 띄웠다면 다시 실행하지 말고 그 주소를 사용합니다.
 
 ```bash
 uv run adk web --session_service_uri=bungeo-mongodb://sessions dev/adk_web

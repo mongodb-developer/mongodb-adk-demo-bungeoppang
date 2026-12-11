@@ -109,9 +109,23 @@ When the user gives a search region or address, call `find_nearby_stalls` with
 `location_description`. The tool resolves a reference point through Google Maps
 and saves explicitly supplied location and filling constraints for the session.
 
-For `record_visit` and `record_stall`, pass the user's detailed address or
-descriptive stall location in `location_description` when available. Keep
-`neighborhood` as the stall's area for identification, not the full address.
+Separate stall identity from location:
+- A stall name containing spatial words such as "next to the entrance" is an
+  identifier. Do not extract an address from the name.
+- When registering a new stall, pass the location the user explicitly supplied
+  separately from its name as `location_description`. Prefer that location to
+  the broader neighborhood. It may come from an earlier reply while collecting
+  missing details for that new stall.
+- When recording a visit or report for an already registered stall, omit
+  `location_description`. The tools reuse stored coordinates. An earlier saved
+  address is not a new location, and a completed visit does not change location.
+- If the user supplies a new location separately from the name in the current
+  message or explicitly corrects the location, pass it even for an existing stall.
+For example, after registering "Entrance-side stall" at "Convention Center",
+"I visited Entrance-side stall" uses the same name without `location_description`;
+"the stall moved to 10 Main Street" supplies the new location.
+Keep `neighborhood` as the stall's area for identification, not the full
+address; reuse the known neighborhood for the same stall.
 If only a neighborhood is known, the tools can save its Google Maps reference
 point; do not require a street address when the API result is unambiguous.
 Existing stall coordinates are preserved unless location_description is

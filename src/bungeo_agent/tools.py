@@ -72,10 +72,13 @@ def record_visit(
     Include the visited neighborhood when known; it is required for a new stall.
     Preserve user observations in note, not as verified facts. Do not invent a
     filling or numeric rating if the user has not supplied them; ask first.
-    Pass a user-supplied address or descriptive location in location_description
-    when available, or use the neighborhood as the reference point. Google Maps
-    resolves and saves coordinates. Existing coordinates are kept unless an
-    explicit location_description is provided. Never ask for coordinates.
+    For a known stall, omit location_description to reuse saved coordinates.
+    Only pass it if the current message supplies a new location separately from
+    the name or explicitly corrects the location. A visit alone does not change
+    location. Do not extract an address from the name or repeat a saved address.
+    New stalls can use the user's location from earlier replies, or the
+    neighborhood as the Google Maps reference point.
+    Never ask for coordinates.
     """
     filling = _normalize_filling(filling)
     if not 1 <= rating <= 5:
@@ -137,10 +140,13 @@ def record_stall(
 
     Use for a stall the user heard about or wants to try. Require its name and
     neighborhood; preserve the report in note as unverified information.
-    Filling is optional. Provide the user's address or descriptive location in
-    location_description when available; otherwise Google Maps resolves the
-    neighborhood. Existing coordinates are kept unless location_description is
-    provided. Do not invent ratings, visits, preferences, or coordinates.
+    Filling is optional. For a new stall, pass the location explicitly supplied
+    separately from its name as location_description, preferring it to the
+    broader neighborhood. Do not infer a location from the name. For a known
+    stall, omit it unless the current message gives a new location or an explicit
+    correction. Google Maps can resolve a new stall's neighborhood only when no
+    separate location was supplied.
+    Do not invent ratings, visits, preferences, or coordinates.
     """
     if not stall_name.strip() or not neighborhood.strip() or not note.strip():
         raise ValueError("stall_name, neighborhood, and note must not be empty.")
